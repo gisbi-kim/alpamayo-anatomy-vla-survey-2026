@@ -1,0 +1,2358 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alpamayo를 VLA Unified Survey 2026 관점에서 해부하기</title>
+<style>
+/* ── Reset & Base ─────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: auto; }
+body {
+  font-family: 'Noto Sans KR', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: #ffffff;
+  color: #1a1a2e;
+  line-height: 1.85;
+  font-size: 16px;
+}
+
+/* ── Layout ───────────────────────────────── */
+.container { max-width: 900px; margin: 0 auto; padding: 0 24px; }
+.header-bar {
+  position: sticky; top: 0; z-index: 100;
+  background: #ffffff;
+  border-bottom: 1px solid #e0e0e0;
+  padding: 12px 0;
+}
+.header-inner {
+  max-width: 900px; margin: 0 auto; padding: 0 24px;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.header-title { font-size: 15px; font-weight: 700; color: #1B3A5C; }
+.lang-toggle {
+  display: flex; gap: 0; border: 1px solid #c0c0c0; border-radius: 6px; overflow: hidden;
+}
+.lang-btn {
+  padding: 6px 16px; font-size: 13px; cursor: default;
+  border: none; background: #1B3A5C; color: white;
+}
+
+/* ── Title Page ───────────────────────────── */
+.title-page {
+  text-align: center; padding: 80px 0 60px;
+  border-bottom: 2px solid #1B3A5C;
+  margin-bottom: 48px;
+}
+.title-page h1 {
+  font-size: 36px; font-weight: 800; color: #1B3A5C;
+  letter-spacing: -1px; margin-bottom: 16px; line-height: 1.3;
+}
+.title-page .subtitle {
+  font-size: 17px; color: #2C5F8A; margin-bottom: 32px; line-height: 1.6;
+}
+.title-page .meta {
+  font-size: 14px; color: #888; margin-top: 24px;
+}
+
+/* ── TOC Diagram ──────────────────────────── */
+.toc-section { margin: 48px 0; }
+.toc-section h2 { font-size: 24px; color: #1B3A5C; margin-bottom: 24px; border-bottom: 2px solid #e8e8e8; padding-bottom: 8px; }
+
+.toc-diagram {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 24px 0;
+}
+.toc-card {
+  background: #f8f9fb;
+  border: 1px solid #e0e4ea;
+  border-radius: 10px;
+  padding: 18px;
+  transition: all 0.2s;
+  cursor: pointer;
+  text-decoration: none;
+  color: inherit;
+}
+.toc-card:hover { border-color: #2C5F8A; box-shadow: 0 2px 12px rgba(44,95,138,0.1); }
+.toc-card .sec-num {
+  display: inline-block;
+  background: #1B3A5C; color: white;
+  font-size: 12px; font-weight: 700;
+  padding: 2px 10px; border-radius: 4px;
+  margin-bottom: 8px;
+}
+.toc-card h3 { font-size: 15.5px; color: #1B3A5C; margin-bottom: 6px; }
+.toc-card .desc { font-size: 13px; color: #666; line-height: 1.5; }
+.toc-card .why { font-size: 12px; color: #2C5F8A; margin-top: 8px; font-style: italic; }
+.toc-card.full-width { grid-column: 1 / -1; }
+.toc-card.appendix { background: #f6f2ea; border-color: #d8c9a4; }
+.toc-card.appendix .sec-num { background: #8a6d3b; }
+
+.toc-flow {
+  display: flex; align-items: center; justify-content: center;
+  margin: 32px 0; flex-wrap: wrap; gap: 6px;
+}
+.flow-node {
+  background: #1B3A5C; color: white; padding: 6px 12px;
+  border-radius: 6px; font-size: 12px; font-weight: 600;
+  white-space: nowrap;
+}
+.flow-arrow { color: #999; font-size: 16px; }
+
+/* ── Headings ─────────────────────────────── */
+h1 { font-size: 30px; color: #1B3A5C; margin: 48px 0 16px; font-weight: 800; }
+h2 { font-size: 23px; color: #1B3A5C; margin: 40px 0 12px; padding-bottom: 8px; border-bottom: 2px solid #eee; }
+h3 { font-size: 19px; color: #2C5F8A; margin: 32px 0 10px; }
+h4 { font-size: 16px; color: #444; margin: 24px 0 8px; }
+
+/* ── Typography ───────────────────────────── */
+p { margin: 0 0 14px; text-align: justify; }
+strong { color: #1B3A5C; }
+em { color: #555; }
+code { background: #f4f4f8; padding: 2px 6px; border-radius: 3px; font-size: 14px; color: #c7254e; }
+blockquote {
+  border-left: 4px solid #2C5F8A; padding: 12px 20px;
+  margin: 20px 0; background: #f8f9fb; color: #444;
+  font-style: italic; border-radius: 0 8px 8px 0;
+}
+hr.section-divider { border: none; border-top: 1px solid #e0e0e0; margin: 32px 0; }
+
+/* ── Lists ────────────────────────────────── */
+ul { margin: 8px 0 16px 24px; }
+li { margin: 4px 0; }
+.numbered-item {
+  margin: 8px 0 8px 0;
+  padding: 8px 14px;
+  background: #f8f9fb;
+  border-left: 3px solid #2C5F8A;
+  border-radius: 0 6px 6px 0;
+  font-size: 14.5px;
+  line-height: 1.7;
+}
+
+/* ── Tables ───────────────────────────────── */
+.table-wrapper { overflow-x: auto; margin: 16px 0; }
+table {
+  width: 100%; border-collapse: collapse;
+  font-size: 14px; line-height: 1.5;
+}
+thead { background: #1B3A5C; color: white; }
+th { padding: 10px 12px; text-align: left; font-weight: 600; font-size: 13px; }
+td { padding: 8px 12px; border-bottom: 1px solid #eee; vertical-align: top; }
+tr:hover td { background: #f8f9fb; }
+
+/* ── References ───────────────────────────── */
+.references { margin: 16px 0; padding-left: 0; list-style: none; }
+.references li { margin: 8px 0; font-size: 14px; padding-left: 40px; text-indent: -40px; }
+.ref-num { color: #2C5F8A; font-weight: 700; }
+a.ref-link { color: #2C5F8A; text-decoration: none; font-weight: 600; }
+a.ref-link:hover { text-decoration: underline; }
+
+/* ── Language toggle content ──────────────── */
+.lang-content { display: none; }
+.lang-content.active { display: block; }
+
+/* ── Self-Check (details/summary) ────────── */
+.self-check {
+  border: 1px solid #d0d7de;
+  border-radius: 8px;
+  margin: 12px 0;
+  background: #f8f9fb;
+}
+.self-check summary {
+  padding: 12px 16px;
+  cursor: pointer;
+  font-weight: 600;
+  color: #1B3A5C;
+  font-size: 15px;
+  list-style: none;
+}
+.self-check summary::-webkit-details-marker { display: none; }
+.self-check summary::before {
+  content: '\25B6  ';
+  font-size: 11px;
+  color: #888;
+  transition: transform 0.2s;
+  display: inline-block;
+}
+.self-check[open] summary::before {
+  transform: rotate(90deg);
+}
+.self-check .details-body {
+  padding: 0 16px 12px;
+  border-top: 1px solid #e8e8e8;
+  margin-top: 4px;
+  color: #333;
+}
+
+/* ── Motivation Chain ────────────────────── */
+.motivation-chain {
+  background: linear-gradient(135deg, #f0f4f8 0%, #e8edf3 100%);
+  border-left: 4px solid #2C5F8A;
+  border-radius: 0 10px 10px 0;
+  padding: 20px 24px;
+  margin: 20px 0;
+}
+.motivation-chain .chain-title {
+  font-weight: 700;
+  color: #1B3A5C;
+  font-size: 15px;
+  margin-bottom: 12px;
+}
+.motivation-chain .chain-step {
+  position: relative;
+  padding: 6px 0 6px 20px;
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: #333;
+}
+.motivation-chain .chain-step::before {
+  content: '\2192';
+  position: absolute;
+  left: 0;
+  color: #2C5F8A;
+  font-weight: bold;
+}
+.motivation-chain .chain-step:first-of-type::before {
+  content: '\25CF';
+  font-size: 10px;
+  top: 10px;
+}
+
+/* ── Taxonomy Tree ───────────────────────── */
+.taxonomy-tree {
+  background: linear-gradient(135deg, #f8f9fb 0%, #f0f2f6 100%);
+  border: 1px solid #d0d7de;
+  border-radius: 12px;
+  padding: 28px;
+  margin: 24px 0;
+  overflow-x: auto;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+}
+.taxonomy-tree pre {
+  margin: 0;
+  font-family: 'JetBrains Mono', 'IBM Plex Sans KR', 'Pretendard', 'Consolas', monospace;
+  font-size: 13px;
+  line-height: 1.85;
+  color: #2c3e50;
+  white-space: pre;
+  cursor: default;
+  letter-spacing: 0.01em;
+  font-weight: 400;
+}
+.taxonomy-tree::before {
+  content: 'Alpamayo 좌표 트리';
+  display: block;
+  font-family: 'Noto Sans KR', 'Pretendard', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: #1B3A5C;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #d0d7de;
+}
+.taxonomy-tree code {
+  background: none;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+  font-family: inherit;
+}
+
+/* ── Code Blocks ─────────────────────────── */
+pre {
+  background: #f4f4f8;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 16px;
+  margin: 16px 0;
+  overflow-x: auto;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+pre code {
+  background: none;
+  padding: 0;
+  color: #333;
+  font-size: inherit;
+}
+
+/* ── Callout Box ─────────────────────────── */
+.callout {
+  background: #fff8e1;
+  border-left: 4px solid #d4a017;
+  padding: 14px 18px;
+  margin: 18px 0;
+  border-radius: 0 8px 8px 0;
+  font-size: 14.5px;
+  line-height: 1.7;
+}
+.callout .callout-title {
+  font-weight: 700;
+  color: #8a6d3b;
+  margin-bottom: 6px;
+}
+.callout.info { background: #e8f1fa; border-color: #2C5F8A; }
+.callout.info .callout-title { color: #1B3A5C; }
+
+/* ── Appendix styling ────────────────────── */
+.appendix-banner {
+  background: linear-gradient(90deg, #f6f2ea 0%, #fff8e1 100%);
+  border: 1px dashed #d4a017;
+  border-radius: 10px;
+  padding: 16px 20px;
+  margin: 48px 0 32px;
+  font-size: 14px;
+  color: #6b5a30;
+  line-height: 1.7;
+}
+.appendix-banner strong { color: #8a6d3b; }
+
+/* ── Footer ───────────────────────────────── */
+.footer {
+  text-align: center; padding: 40px 0; margin-top: 60px;
+  border-top: 1px solid #e0e0e0; color: #999; font-size: 13px;
+}
+
+/* ── Sidebar TOC ─────────────────────────── */
+#sidebar-toc {
+  position: fixed;
+  top: 56px;
+  left: 0;
+  width: 320px;
+  height: calc(100vh - 56px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 16px 10px 32px 16px;
+  background: #fafbfc;
+  border-right: 1px solid #e8e8e8;
+  z-index: 90;
+  display: none;
+  scrollbar-width: thin;
+  scrollbar-color: #ccc transparent;
+}
+#sidebar-toc::-webkit-scrollbar { width: 4px; }
+#sidebar-toc::-webkit-scrollbar-thumb { background: #ccc; border-radius: 2px; }
+
+#sidebar-toc .stoc-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: #1B3A5C;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #e0e4ea;
+}
+
+#sidebar-toc a {
+  display: block;
+  text-decoration: none;
+  font-size: 12.5px;
+  line-height: 1.5;
+  padding: 3px 6px 3px 10px;
+  color: #b0b0b0;
+  transition: color 0.15s, background 0.15s;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  border-radius: 4px;
+  border-left: 2px solid transparent;
+}
+#sidebar-toc a:hover { color: #2C5F8A; background: rgba(44,95,138,0.04); }
+#sidebar-toc a.active {
+  color: #1B3A5C;
+  font-weight: 700;
+  background: rgba(27,58,92,0.07);
+  border-left: 3px solid #1B3A5C;
+}
+#sidebar-toc a.depth-1 { font-weight: 500; margin-top: 6px; padding-left: 10px; }
+#sidebar-toc a.depth-1.active { font-weight: 700; }
+#sidebar-toc a.depth-2 { padding-left: 20px; font-size: 12px; }
+
+/* ── Responsive ───────────────────────────── */
+@media (max-width: 640px) {
+  .toc-diagram { grid-template-columns: 1fr; }
+  .title-page h1 { font-size: 24px; }
+  body { font-size: 15px; }
+}
+
+@media (min-width: 1200px) {
+  #sidebar-toc { display: block; }
+  body { padding-left: 320px; }
+  .container { max-width: 900px; margin: 0 auto; }
+  .header-bar { padding-left: 320px; }
+  .header-inner { max-width: 900px; margin: 0 auto; }
+}
+
+@media print {
+  .header-bar { display: none; }
+  #sidebar-toc { display: none; }
+  body { font-size: 11pt; }
+  .container { margin-left: auto; }
+}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=JetBrains+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
+<!-- KaTeX for math rendering -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {
+    delimiters: [
+      {left: '$$', right: '$$', display: true},
+      {left: '$', right: '$', display: false}
+    ],
+    throwOnError: false
+  });"></script>
+</head>
+<body>
+
+<!-- Sidebar TOC (auto-generated by JS) -->
+<nav id="sidebar-toc">
+  <div class="stoc-title">Contents</div>
+</nav>
+
+<!-- Sticky Header -->
+<div class="header-bar">
+  <div class="header-inner">
+    <span class="header-title">Alpamayo &times; VLA Survey 2026</span>
+    <div class="lang-toggle">
+      <button class="lang-btn">KR 교과서</button>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+<!-- ═══ KOREAN CONTENT ═══ -->
+<div id="content-kr" class="lang-content active">
+
+<!-- Title -->
+<div class="title-page">
+  <h1>Alpamayo를 VLA Unified Survey<br>2026 관점에서 해부하기</h1>
+  <div class="subtitle">자율주행 VLA의 참조 아키텍처를 통합 분류체계의 5축 좌표계로 읽기<br>SLAM/Perception 박사과정 학생을 위한 심층 해부 포스트</div>
+  <div class="meta">
+    Alpamayo-R1 / Alpamayo 1 / Alpamayo 1.5 &middot; April 2026<br>
+    Chain of Causation · Flow Matching · GRPO Post-training
+  </div>
+</div>
+
+<!-- TOC with Relationship Diagram -->
+<div class="toc-section">
+<h2 id="sec-toc">목차 &amp; 읽기 흐름</h2>
+
+<p>본 문서는 NVIDIA가 공개한 자율주행 VLA 모델인 <strong>Alpamayo</strong> 패밀리(R1/1/1.5)를, 최근 1년 사이 쏟아진 VLA 통합 서베이의 5축 분류체계(<em>아키텍처 / 액션 생성 / 해부학 / 기능 / 후처리</em>) 위에 정확히 위치시키고, 매니퓰레이션 VLA의 사실상의 표준인 <strong>π 시리즈</strong>와의 관계 속에서 그 노벨티·한계·함의를 해부한다. SLAM·perception 배경의 박사 2학년 학생이 "자율주행 VLA가 뭐하는 건지" 정도에서 출발해도 따라올 수 있게, 5축 좌표계를 읽는 법부터 시작해서 CoC 라벨링의 데이터셋 수준 기여, flow matching 디코더의 수식, GRPO post-training까지 한 번에 꿰어낸다.</p>
+
+<!-- Flow Diagram -->
+<div class="toc-flow">
+  <span class="flow-node">1. 들어가며</span><span class="flow-arrow">&rarr;</span>
+  <span class="flow-node">2. 5축 좌표</span><span class="flow-arrow">&rarr;</span>
+  <span class="flow-node">3. 아키텍처</span><span class="flow-arrow">&rarr;</span>
+  <span class="flow-node">4. CoC</span><span class="flow-arrow">&rarr;</span>
+  <span class="flow-node">5. 학습</span><span class="flow-arrow">&rarr;</span>
+  <span class="flow-node">6. vs π</span><span class="flow-arrow">&rarr;</span>
+  <span class="flow-node">7. 평가</span><span class="flow-arrow">&rarr;</span>
+  <span class="flow-node">8. NVIDIA 생태계</span><span class="flow-arrow">&rarr;</span>
+  <span class="flow-node">9. 비판</span><span class="flow-arrow">&rarr;</span>
+  <span class="flow-node">10. 함의</span><span class="flow-arrow">&rarr;</span>
+  <span class="flow-node">11. 버전 진화</span><span class="flow-arrow">&rarr;</span>
+  <span class="flow-node">12. Self-Check</span><span class="flow-arrow">&rarr;</span>
+  <span class="flow-node">Ref</span>
+</div>
+
+<!-- Card Grid -->
+<div class="toc-diagram">
+  <a class="toc-card" href="#sec-1-intro">
+    <span class="sec-num">Sec 1</span>
+    <h3>들어가며 — 왜 Alpamayo를 따로 보는가</h3>
+    <div class="desc">SLAM·perception 연구자 입장에서 Alpamayo가 왜 중요한가. VA → R1 → 1 → 1.5 간단 정의와 이 글의 읽기 가이드.</div>
+    <div class="why"><strong>왜?</strong> 독자가 글의 목적과 위치를 먼저 잡아야 이후 5축 좌표계·CoC·RL 분석이 의미를 가진다.</div>
+  </a>
+  <a class="toc-card" href="#sec-2-coordinate">
+    <span class="sec-num">Sec 2</span>
+    <h3>5축 좌표계에서 Alpamayo 위치 찾기</h3>
+    <div class="desc">Liu/Shao·Zhong·Xu·Kawaharazuka·Jin·Chen·Hu의 7개 분류축에서 Alpamayo를 한 점으로 찍어낸다.</div>
+    <div class="why"><strong>왜?</strong> "어디에 있는 모델인가"를 먼저 고정해야 "무엇이 새로운가"를 따질 수 있다.</div>
+  </a>
+  <a class="toc-card" href="#sec-3-architecture">
+    <span class="sec-num">Sec 3</span>
+    <h3>아키텍처 심층 해부</h3>
+    <div class="desc">Vision 인코딩(Single → Triplane → Flex), Cosmos-Reason VLM 백본, Unicycle 기반 Action Expert와 Flow Matching 수식.</div>
+    <div class="why"><strong>왜?</strong> "그래서 이 상자 안에 뭐가 있느냐"에 대한 답. 세 층(Vision·Brain·Hand)을 따로 뜯어 본다.</div>
+  </a>
+  <a class="toc-card" href="#sec-4-coc">
+    <span class="sec-num">Sec 4</span>
+    <h3>Chain of Causation (CoC)</h3>
+    <div class="desc">기존 CoT 데이터셋의 3대 문제를 구조적으로 차단하는 라벨링 파이프라인. 닫힌 결정 공간 + 열린 원인 + 인과적 지역성.</div>
+    <div class="why"><strong>왜?</strong> Alpamayo의 진짜 노벨티는 모델이 아니라 <em>데이터셋 수준의 인과 구조</em>라는 주장을 증명한다.</div>
+  </a>
+  <a class="toc-card" href="#sec-5-training">
+    <span class="sec-num">Sec 5</span>
+    <h3>학습 전략 — 3-stage pipeline</h3>
+    <div class="desc">Action modality injection → SFT reasoning elicitation → GRPO post-training. 3중 리워드와 high-information-gain curation.</div>
+    <div class="why"><strong>왜?</strong> "구조(Sec 3)"에 "지능을 불어넣는 과정". RL이 뭘 얼마나 개선하는지 수치까지.</div>
+  </a>
+  <a class="toc-card" href="#sec-6-vs-pi">
+    <span class="sec-num">Sec 6</span>
+    <h3>Alpamayo vs π 시리즈</h3>
+    <div class="desc">VLA 표준(매니퓰레이션)과 AD 특화(자율주행)의 6차원 비교. 같은 것 5, 다른 것 6.</div>
+    <div class="why"><strong>왜?</strong> Alpamayo만 보면 "AD 얘기"로 읽히지만, π와 병치하면 공통 문법이 보인다.</div>
+  </a>
+  <a class="toc-card" href="#sec-7-evaluation">
+    <span class="sec-num">Sec 7</span>
+    <h3>평가 — Open/Closed-loop 결과</h3>
+    <div class="desc">minADE6, AlpaSim score, off-road/close-encounter, 99ms on-vehicle까지 4층 평가와 핵심 ablation.</div>
+    <div class="why"><strong>왜?</strong> "12%·35%·25%·45%·37%"가 각각 어디서 온 숫자인지 한 번에 정리한다.</div>
+  </a>
+  <a class="toc-card" href="#sec-8-nvidia">
+    <span class="sec-num">Sec 8</span>
+    <h3>NVIDIA AV 생태계 미니 리뷰</h3>
+    <div class="desc">Cosmos-Reason1, Mitigating Covariate Shift(2024), Data Scaling Laws, RoaD 4편을 Alpamayo의 계보로 엮는다.</div>
+    <div class="why"><strong>왜?</strong> Alpamayo는 단독 논문이 아니라 풀스택 플랫폼의 한 구성 요소로 읽어야 한다.</div>
+  </a>
+  <a class="toc-card" href="#sec-9-critical">
+    <span class="sec-num">Sec 9</span>
+    <h3>비판적 평가 — 노벨티 vs 플랫폼 플레이</h3>
+    <div class="desc">진짜 참신한 4가지와 수렴적 선택 5가지. 왜 Alpamayo가 "최후의 승자"보다 "reference architecture"인가.</div>
+    <div class="why"><strong>왜?</strong> 읽는 사람이 자기 연구에서 이 논문을 어떻게 포지셔닝할지 판단하려면 솔직한 성적표가 필요하다.</div>
+  </a>
+  <a class="toc-card" href="#sec-10-implications">
+    <span class="sec-num">Sec 10</span>
+    <h3>SLAM/Perception 연구실 관점 함의</h3>
+    <div class="desc">Causal locality·dual representation·HIG curation·LLM-judge·scaling·teacher-student 6개 원칙을 인접 분야로 이식하는 법.</div>
+    <div class="why"><strong>왜?</strong> "AD VLA 논문인데 내가 왜 읽어야 하나"에 대한 구체적 답.</div>
+  </a>
+  <a class="toc-card" href="#sec-11-versions">
+    <span class="sec-num">Sec 11</span>
+    <h3>버전 진화 (VA → R1 → 1 → 1.5)</h3>
+    <div class="desc">4단 비교표와 π 시리즈(π0 → π0.5 → π*0.6)의 평행 궤적.</div>
+    <div class="why"><strong>왜?</strong> 2026년 시점에서 "지금 최신"이 무엇이고, 다음이 무엇일지 읽어내는 감각을 준다.</div>
+  </a>
+  <a class="toc-card" href="#sec-12-selfcheck">
+    <span class="sec-num">Sec 12</span>
+    <h3>Self-Check + Open Questions</h3>
+    <div class="desc">이해 점검 5문항과 아직 풀리지 않은 연구 질문 5개.</div>
+    <div class="why"><strong>왜?</strong> 읽고 덮기 전에 자기 언어로 한 번 재구성해보기 위한 장치.</div>
+  </a>
+  <a class="toc-card full-width" href="#sec-13-references">
+    <span class="sec-num">Sec 13</span>
+    <h3>참고문헌</h3>
+    <div class="desc">본문에서 인용한 15편의 arXiv 논문.</div>
+    <div class="why"><strong>왜?</strong> 모든 주장은 원문으로 역추적 가능해야 한다.</div>
+  </a>
+</div><!-- toc-diagram -->
+
+<p style="margin-top:24px; font-size:14px; color:#666;"><strong>세부 항목 선정 원칙:</strong> 본문은 (1) Alpamayo-R1 원 논문(arXiv 2511.00088)에서 검증 가능한 사실, (2) VLA 통합 서베이 2024-2026의 분류체계 위에서만 성립하는 관점, (3) π 시리즈 등 매니퓰레이션 VLA와의 비교를 통해서만 드러나는 통찰의 세 기준으로 선정되었다. 모든 arXiv 번호는 본 글 작성 시점(2026-04)에 실제로 존재하는 것만 인용한다.</p>
+
+</div><!-- toc-section -->
+
+<hr class="section-divider">
+<h1 id="sec-1-intro">1. 들어가며 — 왜 Alpamayo를 따로 보는가</h1>
+
+<blockquote><em>"매니퓰레이션 VLA는 이미 π0·OpenVLA·GR00T로 문법이 합의되었는데, 자율주행 VLA는 왜 하나의 reference architecture가 없지?"라는 질문에 2025년 가을 NVIDIA가 내놓은 답이 Alpamayo다."</em></blockquote>
+
+<h2 id="sec-1-1-why-alpamayo">1.1 SLAM·perception 연구자에게 Alpamayo가 던지는 세 가지 질문</h2>
+
+<p>자율주행을 직접 연구하지 않는 SLAM·perception 박사과정 학생이 <a href="https://arxiv.org/abs/2511.00088" target="_blank" rel="noopener" class="ref-link">Alpamayo-R1</a> 논문을 굳이 읽어야 할 이유는 세 가지다.</p>
+
+<div class="numbered-item"><strong>첫째, 2026년 시점에 "reference architecture"가 부재한 도메인이 줄고 있다.</strong> 매니퓰레이션은 Physical Intelligence의 π 시리즈가, 휴머노이드는 GR00T가, 내비게이션은 NaVILA 계열이 사실상의 표준을 형성했다. 자율주행만 EMMA(Waymo, closed)·DriveVLM(학계, pre-CoT)·OpenDriveVLA(simulation only) 등이 흩어져 있었는데, Alpamayo가 여기에 <em>공개·학계 접근 가능·on-vehicle 검증</em>이라는 세 조건을 동시에 만족하는 첫 모델로 등장했다.</div>
+
+<div class="numbered-item"><strong>둘째, Alpamayo가 제안한 <em>데이터셋 수준의 인과 구조</em>(Chain of Causation, CoC)는 AD 바깥의 embodied AI 문제에도 그대로 수입 가능하다.</strong> "관찰 가능한 history 안의 원인만 추출한다(causal locality)"는 원칙은 VLN의 instruction grounding, SLAM의 integrity monitoring, social navigation의 compliance reasoning 모두에 들어맞는다. 즉 Alpamayo는 AD 논문으로 보이지만 사실은 <em>reasoning label을 어떻게 만들 것인가</em>에 대한 방법론 논문이기도 하다.</div>
+
+<div class="numbered-item"><strong>셋째, "VLM + Flow Matching + SFT → RL"이라는 π0 이후의 VLA 표준 레시피가 자율주행 도메인에서 어떻게 변형되는지를 보여주는 가장 자세한 케이스 스터디다.</strong> action space가 trajectory waypoint로 바뀌고, reward가 "추론과 행동의 일치도"로 재정의되고, teacher 모델 전략이 직접 배포를 대체하는 등의 도메인 적응 과정이 5·6·7장에 모두 공개되어 있다. VLA를 하나의 일반 문법으로 이해하려면 이런 도메인 전환 사례가 필수적이다.</div>
+
+<hr class="section-divider">
+
+<h2 id="sec-1-2-family">1.2 Alpamayo 패밀리 — VA, R1, 1, 1.5</h2>
+
+<p>용어가 혼란스러울 수 있으니 먼저 정리한다. 본 글에서 "Alpamayo"라 부르는 것은 엄밀히는 네 개 버전을 지칭한다.</p>
+
+<div class="table-wrapper">
+<table>
+<thead><tr><th>버전</th><th>공개 시점</th><th>위상</th><th>핵심 차이</th></tr></thead>
+<tbody>
+<tr><td><strong>Alpamayo-VA</strong></td><td>2025 초</td><td>선행 연구</td><td>Vision-Action만 존재. Reasoning 없음. 이후 모든 버전의 출발점.</td></tr>
+<tr><td><strong>Alpamayo-R1</strong></td><td>2025.10 (arXiv 2511.00088)</td><td>논문 원본</td><td>+Reasoning (CoC 라벨링 + SFT + RL). 0.5B/3B/7B/10B scaling 실험. 본 글이 해부하는 주 대상.</td></tr>
+<tr><td><strong>Alpamayo 1</strong></td><td>CES 2026 / HF 2025.12</td><td>R1의 리네이밍</td><td>8.2B Cosmos-Reason + 2.3B action expert = 10B. 공개 모델은 SFT까지만, RL 미적용.</td></tr>
+<tr><td><strong>Alpamayo 1.5</strong></td><td>2026.03.19</td><td>최신 릴리스</td><td>Cosmos-Reason2로 백본 교체. RL post-trained 가중치 공개. Navigation guidance / flexible multi-camera / user QA 추가.</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>본문의 기술적 서술은 <strong>R1 논문의 내용을 기본 축으로</strong> 하고, 최신 상태(Cosmos-Reason2 업그레이드, nav guidance 등)가 중요한 대목에서 1.5를 보조적으로 언급한다. VA는 선행 연구로 한 번만 나오고, "10B Alpamayo 1"은 R1과 기술적으로 동일한 모델의 제품 이름이므로 둘을 자유롭게 혼용해도 의미는 같다.</p>
+
+<div class="callout info">
+<div class="callout-title">한 문장 요약</div>
+Alpamayo는 "Cosmos-Reason 백본 위에 Flow Matching action expert를 붙이고, CoC로 reasoning label을 만들고, SFT·GRPO로 후처리한 10B급 자율주행 VLA"이며, π 시리즈의 매니퓰레이션 문법을 AD 도메인에 옮긴 <strong>reference architecture</strong>다.
+</div>
+
+<hr class="section-divider">
+
+<h2 id="sec-1-3-reading-guide">1.3 이 글의 읽기 가이드</h2>
+
+<p>이 글은 13개의 본문 섹션으로 구성된다. 이들의 논리적 순서는 다음과 같다.</p>
+
+<div class="motivation-chain">
+<div class="chain-title">본문 논리 흐름</div>
+<div class="chain-step"><strong>Sec 2 — 좌표 잡기.</strong> 모델을 뜯기 전에, 통합 서베이 5축 분류체계 위에 Alpamayo를 먼저 위치시킨다.</div>
+<div class="chain-step">→ <strong>Sec 3·4·5 — 모델·데이터·학습.</strong> 아키텍처 해부 → CoC 라벨링 → 3-stage 학습 파이프라인의 순서로, 추상적 좌표를 구체적 구성 요소로 내린다.</div>
+<div class="chain-step">→ <strong>Sec 6·7 — 비교·수치.</strong> π 시리즈와의 병치로 일반성을 확인하고, 실제 평가 수치로 주장을 검증한다.</div>
+<div class="chain-step">→ <strong>Sec 8 — 생태계.</strong> 단독 논문이 아닌 NVIDIA Physical AI 풀스택의 한 구성 요소로 재해석한다.</div>
+<div class="chain-step">→ <strong>Sec 9·10 — 관점.</strong> 비판적 평가(노벨티 vs 플랫폼 플레이)와 인접 분야(SLAM/perception)로의 이식 가능성을 따진다.</div>
+<div class="chain-step">→ <strong>Sec 11·12·13 — 마감.</strong> 버전 진화의 궤적, 이해 점검, 참고문헌.</div>
+</div>
+
+<p>수식은 필요한 곳에서만 사용한다. Section 3의 unicycle dynamics (Eq 5), Section 3의 conditional flow matching loss (Eq 6-8), Section 5의 GRPO objective (Eq 10)와 trajectory quality reward (Eq 11) 정도가 전부다. 박사 2학년 수준의 linear algebra·확률·ODE 감각이 있다면 무리 없이 따라올 수 있게 썼다.</p>
+
+<p>용어 규칙 하나: <em>VLM</em>은 "vision-language model"(Cosmos-Reason·PaliGemma 등 언어 모델 백본), <em>VLA</em>는 "vision-language-action"(VLM + action head)를 가리킨다. <em>action head</em>와 <em>action expert</em>는 같은 것을 지칭하며, Alpamayo와 π0에서 특히 flow matching 기반의 연속 궤적 디코더를 의미한다.</p>
+
+<p>마지막으로, 본 글은 <strong>박사 2학년 독자</strong>를 가정한다. 즉 "VLA가 뭔가요"는 한 번만 설명하지만, "Flow matching이 왜 autoregressive보다 빠른가"나 "GRPO가 PPO와 뭐가 다른가" 같은 질문은 독자가 따라올 수 있다고 가정한다. 필요하면 Section 3·5의 해당 각주를 참조할 것.</p>
+
+<hr class="section-divider">
+<h1 id="sec-2-coordinate">2. 5축 좌표계에서 Alpamayo 위치 찾기</h1>
+
+<blockquote><em>"새로운 VLA 모델을 만나면 먼저 할 일은 뜯어 보는 것이 아니라 좌표를 찍는 것이다."</em></blockquote>
+
+<p>통합 서베이의 메타 분류는 2024-2026년에 쏟아진 14편 이상의 VLA 서베이를 다섯 개의 <em>상보적 축</em>으로 정리한다. 각 축은 "VLA를 어떤 질문으로 바라보는가"에 대응한다.</p>
+
+<ul>
+<li><strong>구조 축 (Liu/Shao 2025, <a href="https://arxiv.org/abs/2508.13073" target="_blank" rel="noopener" class="ref-link">arXiv:2508.13073</a>)</strong>: 모듈들이 어떤 <em>위상</em>으로 연결되어 있는가?</li>
+<li><strong>생성 축 (Zhong 2025)</strong>: 행동이 어떤 <em>수학적 메커니즘</em>으로 만들어지는가?</li>
+<li><strong>해부 축 (Xu 2025)</strong>: 각 <em>구성 요소</em>(Eye/Brain/Hand)가 무엇인가?</li>
+<li><strong>기능 축 (Kawaharazuka 2025)</strong>: 시스템이 어떤 <em>인지 기능</em>을 수행하는가?</li>
+<li><strong>적응 축 (Jin 2025)</strong>: 사전학습 지식을 어떤 <em>차원에서 보강</em>했는가?</li>
+</ul>
+
+<p>여기에 자율주행 도메인 특화 분류인 <strong>Hu et al. (AD-VLA)</strong>와 토큰화 렌즈의 <strong>Chen et al.</strong>을 더하면 총 7개의 축에서 한 점으로 Alpamayo를 찍어낼 수 있다.</p>
+
+<hr class="section-divider">
+
+<h2 id="sec-2-1-coord-table">2.1 7개 축의 좌표 — 한눈에</h2>
+
+<div class="table-wrapper">
+<table>
+<thead><tr><th>축</th><th>Alpamayo-R1/1의 좌표</th><th>이 좌표가 말해주는 것</th></tr></thead>
+<tbody>
+<tr>
+<td><strong>구조 (Liu/Shao)</strong></td>
+<td>Cascade Dual-system</td>
+<td>VLM(Cosmos-Reason) → Action Expert로 <em>순차적</em> 정보 흐름. π0의 parallel attention과 달리 명시적 2단계 구조.</td>
+</tr>
+<tr>
+<td><strong>생성 (Zhong)</strong></td>
+<td>Hybrid (AR + Flow Matching)</td>
+<td>AR로 reasoning·discrete trajectory 토큰 생성 → flow matching으로 연속 waypoint 디코딩. HybridVLA가 철학적으로 제안한 것을 AD에서 완성.</td>
+</tr>
+<tr>
+<td><strong>해부 (Xu)</strong></td>
+<td>Multi-cam Eye + Cosmos-Reason Brain + Flow Head</td>
+<td>눈은 triplane/Flex로 토큰 효율적, 뇌는 Physical AI 특화 VLM, 손은 flow matching으로 5-step denoising.</td>
+</tr>
+<tr>
+<td><strong>기능 (Kawaharazuka)</strong></td>
+<td>고수준 지각 + 고수준 계획 + 저수준 계획 삼중</td>
+<td>한 모델이 scene understanding(고수준 지각) → CoC 추론(고수준 계획) → trajectory(저수준 계획)를 모두 처리. SayCan 류의 "계획만"과 대비.</td>
+</tr>
+<tr>
+<td><strong>적응 (Jin)</strong></td>
+<td>다중 요소 통합 + RL 후처리</td>
+<td>환경 지각 강화(multi-camera tokenizer), 과제 이해 심화(CoC reasoning), 체현 인식(unicycle dynamics)을 동시에. SFT→RL 파이프라인도 명시.</td>
+</tr>
+<tr>
+<td><strong>토큰화 (Chen)</strong></td>
+<td>Reasoning + Trajectory + Continuous 3단</td>
+<td>Reasoning tokens (자연어), Trajectory tokens (128 discrete, a·κ quantization), Continuous waypoints (flow matching output). 세 단계 추상화 체인.</td>
+</tr>
+<tr>
+<td><strong>AD-VLA (Hu)</strong></td>
+<td>Dual-System VLA with <em>explicit guidance</em></td>
+<td>Reasoning이 단순히 부수적 출력이 아니라 trajectory 생성을 <em>명시적으로 조건화</em>. Waymo EMMA의 textual action과 달리 명시적 2단계.</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<p>한 줄 좌표로 축약하면:</p>
+
+<blockquote><strong>Alpamayo</strong> = (Cascade Dual-system, Hybrid AR+FlowMatching, Cosmos-Reason + Triplane/Flex Eye + FlowHead, 고수준지각+계획+저수준계획, 다중요소통합+RL 후처리, Reasoning+Trajectory+Continuous, Explicit-guidance AD-VLA)</blockquote>
+
+<hr class="section-divider">
+
+<h2 id="sec-2-2-taxonomy-tree">2.2 좌표 트리 — 시각화</h2>
+
+<p>같은 좌표를 트리 형태로 보면 Alpamayo의 "어느 줄기를 탔는지"가 더 명확하다.</p>
+
+<div class="taxonomy-tree"><pre><code>VLA 전체
+├── 매니퓰레이션 특화
+│   ├── Single-system: RT-2, OpenVLA, CoT-VLA
+│   └── Dual-system
+│       ├── Parallel: π0, π0.5 (PaliGemma + FM co-attention)
+│       └── Cascade: CogACT, GR00T N1 (VLM → diffusion head)
+├── 내비게이션 특화
+│   ├── VLN (실내): NaVILA, Mobility VLA, Uni-NaVid
+│   └── Social Nav: VLM-Social-Nav, Social-LLaVA
+└── 자율주행 특화 (AD-VLA)
+    ├── End-to-End VLA (Hu et al. 분류)
+    │   ├── Textual action: EMMA (Waymo, closed)
+    │   └── Numerical action: DriveVLM, OmniDrive
+    └── Dual-System VLA
+        ├── Implicit representation: SimLingo류
+        └── Explicit guidance
+            ├── Pre-CoC: pre-2025 시도
+            └── <strong>Alpamayo (R1/1/1.5)</strong> ← 여기
+                    └── 특징: AR reasoning + FM trajectory
+                         +  CoC 데이터셋 (causal locality)
+                         +  SFT → GRPO (3-reward)
+                         +  Cosmos-Reason 백본 (Physical AI VLM)</code></pre></div>
+
+<hr class="section-divider">
+
+<h2 id="sec-2-3-near-neighbors">2.3 가장 가까운 이웃과의 한 줄 차이</h2>
+
+<p>좌표가 비슷한 세 모델과의 경계를 뚜렷이 해두면 이후 Section 3·6이 더 잘 읽힌다.</p>
+
+<div class="table-wrapper">
+<table>
+<thead><tr><th>비교 대상</th><th>공통점</th><th>Alpamayo만의 차별점</th></tr></thead>
+<tbody>
+<tr>
+<td><strong>π0 (<a href="https://arxiv.org/abs/2410.24164" target="_blank" rel="noopener" class="ref-link">arXiv:2410.24164</a>)</strong></td>
+<td>VLM + Flow Matching, dual-system, SFT→RL 파이프라인</td>
+<td>(1) Cascade (π0는 parallel) (2) reasoning을 <em>central</em> 기능으로 (3) action space가 trajectory waypoint (4) teacher 모델 전략</td>
+</tr>
+<tr>
+<td><strong>EMMA (<a href="https://arxiv.org/abs/2410.23262" target="_blank" rel="noopener" class="ref-link">arXiv:2410.23262</a>, Waymo)</strong></td>
+<td>AD 도메인, 자연어 reasoning을 내재화, trajectory 출력</td>
+<td>(1) 공개 + 학계 접근 가능 (2) CoC라는 <em>데이터셋 수준</em>의 인과 구조 (3) on-vehicle 실측 99ms latency 공개</td>
+</tr>
+<tr>
+<td><strong>CoT-VLA (<a href="https://arxiv.org/abs/2503.22020" target="_blank" rel="noopener" class="ref-link">arXiv:2503.22020</a>)</strong></td>
+<td>Reasoning tokens를 action 생성에 활용, AR 기반</td>
+<td>(1) AD 특화 (2) reasoning이 free-form이 아닌 <em>closed-set decision + open-set factor</em>의 구조화된 형태 (3) reasoning-action consistency를 RL reward로 명시</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<div class="callout info">
+<div class="callout-title">왜 좌표부터 잡는가</div>
+독자가 이후 3·4·5장을 읽을 때, 새로 등장하는 개념(예: "conditional flow matching", "GRPO", "causal locality")이 나오면 <em>이 좌표 어느 축에서 작동하는 장치인가</em>를 스스로 매핑해야 한다. 예컨대 conditional flow matching은 "생성 축"에서 Alpamayo를 (AR+FM) 위치로 밀어 넣는 기술이고, CoC는 "기능 축 + 적응 축"에서 reasoning-centrality를 만드는 장치다.
+</div>
+
+<hr class="section-divider">
+<h1 id="sec-3-architecture">3. 아키텍처 심층 해부</h1>
+
+<blockquote><em>"눈은 얼마나 간결한가, 뇌는 얼마나 물리적인가, 손은 얼마나 부드러운가."</em></blockquote>
+
+<p>Xu et al.의 해부학적 렌즈(Eye / Brain / Hand)로 Alpamayo를 세 층으로 나눠 본다. 각 층의 선택은 독립된 설계 결정이지만, 10B급 모델이 <strong>99ms 엔드투엔드 latency</strong>로 on-vehicle 동작하기 위해서는 세 층 모두 공통의 제약(<em>token economy · 실시간성 · 인과 reasoning</em>)을 받는다는 점에서 서로 강하게 결합되어 있다.</p>
+
+<p>아래 토큰 시퀀스가 Alpamayo의 추론 타임라인이다. 이 한 줄이 이 챕터 전체의 뼈대다.</p>
+
+<p>$$[\,\underbrace{\mathbf{o}_{\text{image}}}_{\text{Eye}},\ \underbrace{\mathbf{o}_{\text{egomotion}}}_{\text{Ego}},\ \underbrace{\textsc{Reason}}_{\text{Brain}},\ \underbrace{\boldsymbol{\tau}}_{\text{Hand}}\,]$$</p>
+
+<p>Vision tokens와 egomotion이 Cosmos-Reason VLM에 들어가 reasoning tokens를 뽑아내고, 그 KV-cache를 조건으로 action expert가 flow matching으로 trajectory를 디코딩한다. 이제 각 층을 뜯어 본다.</p>
+
+<hr class="section-divider">
+
+<h2 id="sec-3-1-vision">3.1 Vision Encoding — Single-image에서 Flex까지</h2>
+
+<p>자율주행은 최소 7개의 카메라(전방 광각·협각·후방·좌우 mirror·wingtip)를 쓰는 것이 관행이다. 카메라당 160 토큰을 그대로 쓰면 한 timestep에만 <strong>1,120 토큰</strong>이 쌓이고, 2초 history(20 frame at 10Hz)를 붙이면 22,400 토큰으로 10B VLM의 context budget을 완전히 잠식한다. Alpamayo는 이 문제를 <strong>세 세대의 tokenizer</strong>로 점진적으로 해결한다.</p>
+
+<div class="table-wrapper">
+<table>
+<thead><tr><th>방식</th><th>대표 논문</th><th>Tokens/timestep (7-cam)</th><th>성능 (overall minADE6)</th><th>특징</th></tr></thead>
+<tbody>
+<tr>
+<td>Single-image</td>
+<td>baseline</td>
+<td>~1,120</td>
+<td>baseline</td>
+<td>카메라별 독립 인코딩. multi-view consistency 없음.</td>
+</tr>
+<tr>
+<td>Triplane</td>
+<td>Ivanovic et al. 2025</td>
+<td>~160 (3.6× 압축)</td>
+<td>−0.5% (거의 동등)</td>
+<td>3축 BEV-like 평면으로 multi-view를 공유. 카메라 수와 무관한 토큰 수.</td>
+</tr>
+<tr>
+<td><strong>Flex</strong></td>
+<td>Yang et al. 2025</td>
+<td>~56 (20× 압축)</td>
+<td><strong>+4%</strong> (오히려 향상)</td>
+<td>Temporal axial attention으로 history까지 압축. 긴 시계열에서 우위.</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<p>Table 13 (논문 Sec 6.6)의 결과가 실무적으로 중요한 이유 둘:</p>
+
+<div class="numbered-item"><strong>(1) 20배 압축에도 성능 유지/향상.</strong> Vision encoder가 VLA의 주 bottleneck이 아니라는 함의. 토큰 수 감소분은 곧바로 더 긴 history / 더 큰 backbone으로 재투자할 수 있다.</div>
+
+<div class="numbered-item"><strong>(2) 카메라 configuration invariance.</strong> Triplane과 Flex는 카메라 수·위치에 대해 agnostic이다. 이게 Alpamayo 1.5의 <em>flexible multi-camera support</em>를 가능하게 한 아키텍처 근거다. 한 모델 가중치로 서로 다른 OEM의 센서 rig를 처리할 수 있다.</div>
+
+<p>선택 룰 한 줄: <em>카메라 수가 적고 history가 짧으면</em> single-image, <em>카메라 수가 많고 history가 짧으면</em> triplane, <em>카메라 수가 많고 history가 길면</em> Flex.</p>
+
+<hr class="section-divider">
+
+<h2 id="sec-3-2-brain">3.2 Cosmos-Reason VLM 백본</h2>
+
+<h3 id="sec-3-2-1-physical-ai">3.2.1 왜 generic VLM이 아닌 Physical AI VLM인가</h3>
+
+<p>Alpamayo의 뇌는 <strong>Cosmos-Reason</strong>이다(R1은 7B variant, 1.5는 Cosmos-Reason2의 8B variant 사용). 이는 NVIDIA가 2025년 3월 공개한 Physical AI 특화 VLM으로(<a href="https://arxiv.org/abs/2503.15558" target="_blank" rel="noopener" class="ref-link">arXiv:2503.15558</a>), 일반 Qwen2.5-VL이나 PaliGemma와 달리 <em>공간·시간·기본 물리학</em>에 대한 ontology 기반으로 학습되어 있다.</p>
+
+<p>Physical AI ontology는 16개의 서브카테고리로 구성된다 — Space (객체 permanence, relative position, affordance 등), Time (temporal ordering, causality, prediction), Fundamental Physics (Newton 역학, material property, human-object interaction). Cosmos-Reason은 이 ontology 위에서 <strong>3.7M VQA</strong>로 사전학습되고, 자율주행 도메인용 <strong>24.7K driving VQA + 100K augmented</strong> 샘플로 추가 SFT된다.</p>
+
+<h3 id="sec-3-2-2-lingoqa">3.2.2 정량적 근거 — LingoQA 66.2% vs 62.2%</h3>
+
+<p>Alpamayo-R1 논문의 Sec 6.5.3은 "generic VLM으로 교체 실험"을 정식으로 진행한다. 동일 7B 파라미터 스케일에서 LingoQA 벤치마크(자율주행 scene understanding) zero-shot 정확도를 비교한다.</p>
+
+<div class="table-wrapper">
+<table>
+<thead><tr><th>모델</th><th>파라미터</th><th>LingoQA Accuracy</th></tr></thead>
+<tbody>
+<tr><td>GPT-4V</td><td>—</td><td>59.6%</td></tr>
+<tr><td>Qwen2-VL-7B</td><td>7B</td><td>52.6%</td></tr>
+<tr><td>Qwen2.5-VL-7B</td><td>7B</td><td>62.2%</td></tr>
+<tr><td>InternVL3.5-8B</td><td>8B</td><td>58.6%</td></tr>
+<tr><td>DeepSeek-VL-7B</td><td>7B</td><td>46.4%</td></tr>
+<tr><td><strong>Cosmos-Reason-7B</strong></td><td>7B</td><td><strong>66.2%</strong></td></tr>
+</tbody>
+</table>
+</div>
+
+<p>같은 스케일의 Qwen2.5-VL 대비 4%p 우위. Physical AI 특화 pre-training이 실제로 driving scene understanding에 전이된다는 증거다. 이 숫자가 <em>Cosmos-Reason2로 업그레이드한 1.5</em>의 정당성을 주는 근거가 된다.</p>
+
+<hr class="section-divider">
+
+<h2 id="sec-3-3-action">3.3 Action Decoding — Unicycle + Flow Matching</h2>
+
+<h3 id="sec-3-3-1-unicycle">3.3.1 Unicycle dynamics — 왜 raw waypoint가 아닌가</h3>
+
+<p>Alpamayo의 action은 <strong>6초 future, 10Hz, 64 waypoints</strong>이다 (1.5는 6.4초로 확장). 각 waypoint는 $(x^i, y^i, \theta_{\text{yaw}}^i)$. 단순히 이 64×3 = 192차원 벡터를 학습시키면 될 것 같지만, 논문 Sec 3.2.2는 raw waypoint supervision의 두 가지 문제를 지적한다.</p>
+
+<ul>
+<li><strong>센서 노이즈 취약성</strong>: GPS/IMU 기반 GT waypoint는 고주파 jitter를 포함한다. 이를 그대로 supervision으로 쓰면 불필요한 high-frequency 성분을 학습한다.</li>
+<li><strong>하위 controller와의 중복</strong>: 실제 차량은 MPC·PID가 waypoint를 smoothing해서 실행한다. 즉 upstream이 rough waypoint를 쏟아내도 downstream이 어차피 정리한다. waypoint-level 정밀도는 <em>불필요하게 high-dimensional</em>한 target이다.</li>
+</ul>
+
+<p>해결책은 <em>제어 변수 공간</em>에서 학습하는 것이다. Unicycle dynamics 기반의 2차원 제어 $(a^i, \kappa^i)$를 도입한다 — $a^i$는 가속도, $\kappa^i$는 곡률.</p>
+
+<p>$$\mathbf{a} = \{(a^i, \kappa^i)\}_{i=1}^{64}$$</p>
+
+<p>Euler discretization (ΔT = 0.1s)으로 제어에서 waypoint로 복원하는 매핑은 닫힌 형태다 (논문 Eq 5):</p>
+
+<p>$$\mathbf{x}^{i+1} = \begin{pmatrix} x^i + \frac{\Delta T}{2}(v^i\cos\theta^i + v^{i+1}\cos\theta^{i+1}) \\[4pt] y^i + \frac{\Delta T}{2}(v^i\sin\theta^i + v^{i+1}\sin\theta^{i+1}) \\[4pt] \theta^i + \Delta T\,\kappa^i v^i + \tfrac{\Delta T^2}{2}\kappa^i a^i \\[4pt] v^i + \Delta T\,a^i \end{pmatrix}$$</p>
+
+<p>학습 시에는 GT waypoint $\boldsymbol{\tau}$로부터 <strong>Tikhonov-regularized least-squares</strong>로 제어 시퀀스 $\mathbf{a}$를 역추출한다. Tikhonov 정규화의 역할은 GPS/IMU 노이즈를 감쇠하는 것 — low-pass 필터 효과를 least-squares 안에 내장한다.</p>
+
+<h3 id="sec-3-3-2-dual">3.3.2 Dual representation — 이산과 연속을 동시에</h3>
+
+<p>이 모델의 결정적 선택은 <strong>제어 시퀀스 $\mathbf{a}$를 두 가지 표현으로 동시에 다룬다</strong>는 점이다. π0.5-KI (Driess et al. 2025, <a href="https://arxiv.org/abs/2505.23705" target="_blank" rel="noopener" class="ref-link">arXiv:2505.23705</a>)에서 영감을 받은 설계로, 논문 Sec 5.1에 네 가지 이유가 정리되어 있다.</p>
+
+<div class="numbered-item"><strong>(1) 공통 토큰 공간.</strong> Reasoning 토큰과 trajectory 토큰이 같은 vocabulary에서 next-token prediction으로 통합 학습 가능. "추론이 행동을 조건화한다"는 설계가 loss 수준에서 강제된다.</div>
+
+<div class="numbered-item"><strong>(2) RL gradient flow.</strong> GRPO 같은 policy gradient는 <em>discrete token distribution</em>에 대해서만 직접 gradient를 흘릴 수 있다. Discrete 표현이 없으면 Section 5.3의 post-training이 성립하지 않는다.</div>
+
+<div class="numbered-item"><strong>(3) 강한 vehicle-dynamics supervision.</strong> Discrete 토큰(uniform quantization) 학습은 dynamics prior를 명시적으로 주입. Flow matching expert는 physically feasible하면서도 multi-modal 분포를 학습.</div>
+
+<div class="numbered-item"><strong>(4) 추론 속도.</strong> 128 discrete 토큰을 autoregressive로 뽑으면 128번의 forward pass가 필요하지만, flow matching은 <strong>5 Euler step</strong>으로 완료. on-vehicle 99ms의 결정적 조건.</div>
+
+<p>실제 표현은 이렇다.</p>
+
+<ul>
+<li><strong>학습용 (discrete)</strong>: 64 waypoints × 2 (a, κ) = <strong>128 special tokens</strong>. Uniform quantization (bin 수는 논문에 명시되지 않지만 수백 bin 수준).</li>
+<li><strong>추론용 (continuous)</strong>: sinusoidal positional encoding + MLP projection → flow matching으로 디코딩.</li>
+</ul>
+
+<h3 id="sec-3-3-3-fm">3.3.3 Conditional Flow Matching — 수식 한 번에</h3>
+
+<p>Action expert는 VLM과 같은 Transformer 구조(hidden/MLP 차원만 축소)로 구현되고, 입력은 세 가지다: (i) VLM의 $[\mathbf{o}_{\text{image}}, \mathbf{o}_{\text{egomotion}}, \textsc{Reason}]$에서 나온 KV-cache, (ii) 노이즈가 섞인 제어 $\mathbf{a}_t$의 임베딩, (iii) diffusion time $t$ 임베딩.</p>
+
+<p>출력은 벡터필드 $\mathbf{v}_\Theta(\mathbf{a}_t, \mathbf{o}, \textsc{Reason})$. 학습 목표는 Lipman et al. 2023 (<a href="https://arxiv.org/abs/2210.02747" target="_blank" rel="noopener" class="ref-link">arXiv:2210.02747</a>)의 conditional flow matching loss다 (논문 Eq 6):</p>
+
+<p>$$L_{\text{cfm}}(\Theta) = \mathbb{E}_{t \sim p_{\text{schedule}},\,(\mathbf{o}, \textsc{Reason}) \sim \mathcal{D}} \big\| \mathbf{v}_\Theta(\mathbf{a}_t, \mathbf{o}, \textsc{Reason}) - \mathbf{u}(\mathbf{a}_t | \mathbf{a}) \big\|^2$$</p>
+
+<p>Gaussian conditional OT path를 쓰면 (Eq 7-8):</p>
+
+<p>$$\mathbf{a}_t = t\,\mathbf{a} + (1-t)\,\boldsymbol{\epsilon},\quad \boldsymbol{\epsilon} \sim \mathcal{N}(\mathbf{0}, \mathbf{I}),\qquad \mathbf{u}(\mathbf{a}_t | \mathbf{a}) = \mathbf{a} - \boldsymbol{\epsilon}$$</p>
+
+<p>즉 target vector field가 <em>닫힌 형태</em>로 주어진다. 학습 중에는 이 target을 예측하도록 MSE로 회귀할 뿐이다.</p>
+
+<p>추론은 간단한 Euler integration: $\mathbf{a}_0 \sim \mathcal{N}(\mathbf{0}, \mathbf{I})$에서 출발해서</p>
+
+<p>$$\mathbf{a}_{t+\delta_t} = \mathbf{a}_t + \delta_t \cdot \mathbf{v}_\Theta(\mathbf{a}_t, \mathbf{o}, \textsc{Reason})$$</p>
+
+<p>$\delta_t = 0.2$ (즉 5 step)로 세팅. $p_{\text{schedule}}$은 Physical Intelligence 권고의 shifted beta distribution을 사용한다 — 초기 denoising step에 더 많은 훈련 샘플을 할당해서 mode collapse를 방지한다.</p>
+
+<h3 id="sec-3-3-4-kvcache">3.3.4 "Reasoning이 trajectory를 조건화한다"의 architectural 근거</h3>
+
+<p>Reason 토큰이 <strong>KV-cache로 condition에 들어간다</strong>는 점이 결정적이다. 즉 action expert가 매 denoising step에서 reasoning의 attention key/value를 참조한다. 이 설계가 "reasoning-action consistency"를 loss가 아닌 <em>구조 수준</em>에서 강제한다. Section 5.3에서 이 consistency를 RL reward로 명시화하는 것도 이 구조가 있기에 가능하다.</p>
+
+<hr class="section-divider">
+
+<h2 id="sec-3-4-latency">3.4 99ms의 세부 구성</h2>
+
+<p>논문 Table 14는 RTX 6000 Pro Blackwell 한 장에서 end-to-end latency를 breakdown한다 (single ego agent, urban scenario 기준).</p>
+
+<div class="table-wrapper">
+<table>
+<thead><tr><th>스테이지</th><th>시간</th><th>비중</th></tr></thead>
+<tbody>
+<tr><td>Vision tokenization (Flex)</td><td>3.43 ms</td><td>3.5%</td></tr>
+<tr><td>VLM scene encoding</td><td>16.54 ms</td><td>16.7%</td></tr>
+<tr><td>Reasoning token AR decoding (~40 tokens)</td><td>70 ms</td><td>70.7%</td></tr>
+<tr><td>Flow matching trajectory decoding (5 steps)</td><td>8.75 ms</td><td>8.8%</td></tr>
+<tr><td><strong>End-to-end</strong></td><td><strong>99 ms</strong></td><td>100%</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>세 가지 관찰:</p>
+
+<ul>
+<li><strong>Reasoning AR decoding이 지배적(70%)</strong>이다. Reasoning을 더 길게 쓰면 바로 latency가 커진다. 실시간성과 reasoning 깊이는 명시적 trade-off.</li>
+<li><strong>Flow matching이 전체의 9%밖에 안 된다</strong>는 점이 dual representation 선택의 근거를 숫자로 보여준다. 만약 trajectory도 128 token AR로 뽑았다면 여기만 200ms+가 추가됐을 것.</li>
+<li><strong>Vision이 20ms 이하</strong>로 억제된 것은 Flex tokenizer의 20× 압축 덕. Triplane까지는 45-60ms 추정.</li>
+</ul>
+
+<p>100ms는 자율주행 제어 루프의 실시간 경계선으로 널리 인용되는 숫자다. Alpamayo가 이 경계를 1 ms 차이로 넘긴 것은 우연이 아니다 — dual representation + Flex + 5-step flow matching이라는 <em>세 가지 아키텍처 결정의 공동 산물</em>이다.</p>
+
+<hr class="section-divider">
+<h1 id="sec-4-coc">4. Chain of Causation (CoC) — 진짜 노벨티</h1>
+
+<blockquote><em>"모델 바꾸기보다 데이터셋 바꾸는 게 더 어렵다. Alpamayo의 가장 논문다운 기여는 모델이 아니라 데이터셋이다."</em></blockquote>
+
+<p>CoC는 reasoning trace의 <strong>라벨링 프로토콜</strong>이다. 즉 "어떤 모델로 학습할 것인가"가 아니라 "어떤 데이터를 학습할 것인가"의 문제다. 모델 수준 혁신은 Flow Matching·GRPO 등 기존 도구의 조합이지만, CoC는 AD VLA 분야에서 처음 제안된 <em>진짜 novelty</em>다. 본 장이 Alpamayo 전체에서 가장 핵심적인 이유다.</p>
+
+<hr class="section-divider">
+
+<h2 id="sec-4-1-why-coc">4.1 왜 CoC인가 — 기존 CoT 데이터셋의 3대 병리</h2>
+
+<p>논문 Sec 4 서두의 Fig 2는 DriveLM, Drama, CoVLA, Impromptu VLA 등 선행 CoT 기반 자율주행 데이터셋의 전형적 실패 사례를 해부한다. 세 가지 공통 병리가 있다.</p>
+
+<div class="numbered-item"><strong>(1) Vague behavior descriptions (모호한 행동 기술).</strong> "The ego vehicle should be cautious and watch out for pedestrians" 같은 표현이 reasoning trace로 들어간다. 이 문장은 <em>어떤 구체적 행동</em>으로도 연결되지 않는다. Model이 이를 학습하면 "상황에 따라 조심해야 한다"는 일반론만 출력하게 된다.</div>
+
+<div class="numbered-item"><strong>(2) Superficial reasoning (피상적 추론).</strong> "It is a sunny day with wide roads, so the vehicle can drive forward" 같은 서술. 날씨·도로폭이 결정의 <em>causal factor</em>가 아니지만 문장 상으로는 원인처럼 보인다. 이런 spurious feature에 학습이 달라붙는다.</div>
+
+<div class="numbered-item"><strong>(3) Causal confusion from future leakage (미래 유출로 인한 인과 혼동).</strong> 전체 비디오 클립을 annotator에게 노출하고 "이 장면에 대한 reasoning을 써달라"고 하면, <em>미래 프레임에서 드러나는 결과</em>가 "원인"으로 역투영된다. 보행자가 나중에 튀어나오는 장면에서 annotator는 "보행자가 뛰쳐나올 것이기 때문에 브레이크를 밟았다"고 쓰지만, ego 입장에서 decision 시점에는 보행자가 아직 보이지 않았을 수 있다. 이는 data-level의 <em>look-ahead bias</em>다.</div>
+
+<p>CoC는 이 셋을 동시에 차단하는 구조적 장치를 데이터셋 프로토콜에 내장한다. 열쇠는 세 가지: <em>닫힌 결정 공간</em>, <em>관찰 가능성의 UI 수준 강제</em>, <em>두 단계 annotation(critical components → composed trace)</em>.</p>
+
+<hr class="section-divider">
+
+<h2 id="sec-4-2-three-components">4.2 CoC의 3요소</h2>
+
+<p>각 샘플은 세 부분으로 구조화된다 (논문 Sec 4.1).</p>
+
+<h3 id="sec-4-2-1-decision">(a) Driving Decision — Closed-set (Table 1)</h3>
+
+<p>모든 driving behavior는 <strong>종방향 7종 + 횡방향 8종</strong>의 닫힌 집합으로 환원된다.</p>
+
+<div class="table-wrapper">
+<table>
+<thead><tr><th>종방향 (Longitudinal, 7종)</th><th>횡방향 (Lateral, 8종)</th></tr></thead>
+<tbody>
+<tr><td>Set speed tracking</td><td>Lane keeping</td></tr>
+<tr><td>Lead obstacle following</td><td>Merge / Split</td></tr>
+<tr><td>Speed adaptation (road events)</td><td>Out-of-lane nudge</td></tr>
+<tr><td>Gap-searching</td><td>In-lane nudge</td></tr>
+<tr><td>Acceleration for passing</td><td>Lane change</td></tr>
+<tr><td>Yield</td><td>Pull-over</td></tr>
+<tr><td>Stop for static constraints</td><td>Turn</td></tr>
+<tr><td>—</td><td>Lateral maneuver abort</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>각 클립은 종방향/횡방향 채널당 최대 하나의 decision을 갖는다 (혹은 None). 이 choice가 CoC의 가장 강한 설계 제약이다 — <em>trajectory와 1:1로 매핑되는 낮은 cardinality의 결정 공간</em>을 강제함으로써, reasoning trace가 "구체적 동작과 묶여 있는 의미"를 가지게 한다.</p>
+
+<h3 id="sec-4-2-2-components">(b) Critical Components — Open-set (Table 2)</h3>
+
+<p>Decision을 유발한 <em>원인</em>은 열린 집합이다 — 카테고리는 고정되지만 속성값은 자유롭다.</p>
+
+<ul>
+<li><strong>Critical objects</strong>: type (vehicle, pedestrian, cyclist, …), pose, motion</li>
+<li><strong>Traffic lights</strong>: state (red/yellow/green), relevance to ego lane</li>
+<li><strong>Yield-Stop control</strong>: stop signs, yield signs, VRU-priority markings</li>
+<li><strong>Road events</strong>: construction, puddle, speed bump</li>
+<li><strong>Lane-lanelines</strong>: dashed/solid, count, ego lane index</li>
+<li><strong>Routing intent</strong>: turn-by-turn navigation</li>
+<li><strong>ODD constraints</strong>: operational design domain boundaries</li>
+</ul>
+
+<p>각 component는 <strong>low/high uncertainty tag</strong>를 달 수 있다 — 부분 가려짐이나 센서 한계로 정보가 불확실한 경우 명시. 이게 나중에 "관찰 가능한 것과 아닌 것의 분리"에 핵심 역할을 한다.</p>
+
+<h3 id="sec-4-2-3-trace">(c) Composed CoC Trace — 자연어 합성</h3>
+
+<p>위 둘을 엮은 reasoning trace. 예시:</p>
+
+<blockquote><em>"A vehicle [critical object: sedan, pose=45°right, motion=decelerating] is slowing down in the lead [critical component class]. The ego vehicle should therefore perform Lead obstacle following [decision class: longitudinal]. To maintain safe gap, the ego decelerates gently."</em></blockquote>
+
+<p>합성 과정은 3가지 원칙(desiderata)을 따른다.</p>
+
+<div class="numbered-item"><strong>Decision grounding</strong>: reasoning이 반드시 하나의 explicit decision에 anchor.</div>
+<div class="numbered-item"><strong>Causal locality</strong>: 모든 evidence는 <em>관찰 가능한 history window</em>에서만. 미래 프레임 정보 유출 금지.</div>
+<div class="numbered-item"><strong>Annotation economy</strong>: decision과 무관한 요소(ex. 하늘이 파랗다)는 trace에 넣지 않음.</div>
+
+<p>이 세 원칙이 4.1에서 지적한 3대 병리와 정확히 1:1 대응한다 — vague descriptions를 decision grounding으로, superficial reasoning을 annotation economy로, causal confusion을 causal locality로 각각 잡는다.</p>
+
+<hr class="section-divider">
+
+<h2 id="sec-4-3-curation">4.3 Data Curation — 언제 라벨링할 것인가</h2>
+
+<p>CoC의 두 번째 구조적 장치는 <strong>샘플링 시점</strong>이다. 20초짜리 raw driving clip에서 무작정 모든 프레임을 라벨링하지 않고 <em>critical reasoning moment</em>만 선택한다 (논문 Sec 4.2, Table 3).</p>
+
+<h3 id="sec-4-3-1-reactive">4.3.1 Reactive 시나리오 (11종) — keyframe = decision 직전 0.5초</h3>
+
+<ul>
+<li>Slow for lead / Stop for lead / Stop for traffic light / Stop for traffic sign / Lane change / Yield to VRU / Vehicle cut-in / Speed bump / Nudge / Bypass construction / Risky driving</li>
+</ul>
+
+<p>이들의 공통점은 <em>ego가 무언가에 반응해서 행동을 바꾸는</em> 순간이라는 점. 키프레임 규칙은 다음과 같다: ego가 behavior change를 시작하기 <strong>0.5초 전</strong>의 시점.</p>
+
+<p>이 "0.5초 전" 규칙이 causal locality를 <em>시간 축에서</em> 강제하는 구체적 장치다. Keyframe 시점에서 ego는 아직 행동을 시작하지 않았지만 <strong>2초짜리 history window에는 이미 원인이 관찰</strong>되어 있다. 즉 annotation이 "과거의 원인 → 아직 일어나지 않은 decision"이라는 인과 방향을 구조적으로 보장한다.</p>
+
+<h3 id="sec-4-3-2-proactive">4.3.2 Proactive 시나리오 (5종) — keyframe = 지속 range</h3>
+
+<ul>
+<li>Curvy road / Lane-change preparation / Nudge preparation / Passing intersection / No yield to VRU</li>
+</ul>
+
+<p>이들은 "순간 반응"이 아니라 <em>의사결정이 일정 구간 지속되는</em> 상황이다. 예컨대 커브에서 감속은 특정 순간이 아닌 커브 전체 구간에서 일어난다. 이 경우 keyframe은 단일 시점이 아닌 <strong>range</strong>로 정의된다.</p>
+
+<hr class="function-divider">
+
+<h2 id="sec-4-4-hybrid">4.4 Hybrid Labeling — 10% human + 90% auto</h2>
+
+<p>논문 Sec 4.3의 가장 실무적 부분. Human과 GPT-5류 offline teacher VLM을 조합한 hybrid pipeline이다.</p>
+
+<h3 id="sec-4-4-1-human">4.4.1 Human Labeling — 10%, gold standard</h3>
+
+<p>두 스테이지로 분리된다.</p>
+
+<ul>
+<li><strong>Stage I (0–2s)</strong>: 키프레임 이전 2초 history만 노출. Critical components (Table 2의 열린 집합)를 annotator가 식별. 이 단계의 UI는 2초 이후 프레임을 <strong>UI 수준에서 차단</strong>한다 — 이게 causal locality의 UI 구현이다.</li>
+<li><strong>Stage II (0–8s)</strong>: 8초 full clip 노출. (a) 안전 배제 필터 — annotator가 "이 운전 행동 자체가 불법/위험"이라 판단하면 제외. (b) 키프레임 직후 첫 decision 선택 (Table 1의 15종 closed set). (c) <em>Stage I에서 기록한 component만 참조</em>해서 CoC trace 작성.</li>
+</ul>
+
+<p>즉 trace 작성 시 annotator가 미래(Stage II) 정보를 보면서 과거(Stage I)의 원인을 거슬러 지어내는 게 아니라, <em>과거 annotation을 미래 decision에 묶는</em> 방향으로만 작업한다. UI가 이 방향성을 강제한다.</p>
+
+<h3 id="sec-4-4-2-qa">4.4.2 Quality Assurance (Table 4)</h3>
+
+<p>4개의 규칙으로 2차 검수.</p>
+
+<ul>
+<li><strong>Causal coverage</strong>: decision을 설명하는 데 필요한 모든 factor가 포함되어 있는가?</li>
+<li><strong>Causal correctness</strong>: 포함된 factor가 실제로 decision의 원인인가? (spurious correlation 필터)</li>
+<li><strong>Proximate cause</strong>: 가장 가까운 원인만 다뤘는가? (distal cause는 배제)</li>
+<li><strong>Decision minimality</strong>: 하나의 decision에 하나의 trace만 묶였는가?</li>
+</ul>
+
+<p>전체의 10-20%를 별도 auditor가 재검수한다.</p>
+
+<h3 id="sec-4-4-3-auto">4.4.3 Auto-Labeling — 90%, SFT용</h3>
+
+<p>Human이 gold standard를 만들고, 대규모 SFT 데이터는 자동 라벨링으로 채운다.</p>
+
+<ul>
+<li><strong>키프레임 자동 탐지</strong>: 12개 atomic meta-action (Gentle/Strong accelerate, Maintain speed, Stop, Steer left/right, Sharp steer 등)의 rule-based detector가 ego 동작의 transition을 포착. Table 5에 정의.</li>
+<li><strong>GPT-5 teacher prompting</strong>: 비디오 (2Hz 샘플링) + telemetry + meta-action 보조 신호를 GPT-5류 VLM에 넣고 "구조화된 CoC 포맷으로 출력"하도록 prompt. Distillation via prompting.</li>
+<li><strong>분할 prompting</strong>: 2초 history 비디오로 critical components 식별 → 6초 future 비디오 + trajectory로 driving decision 결정. <strong>이 분할</strong>이 auto-labeling에서도 causal locality를 강제한다.</li>
+</ul>
+
+<p>10/90 비율은 실증적 sweet spot으로 제시된다 — human 비율을 더 늘리면 비용이, 줄이면 품질이 급락한다는 함의.</p>
+
+<hr class="section-divider">
+
+<h2 id="sec-4-5-eval">4.5 CoC 품질을 어떻게 평가하는가 — True/False decomposition</h2>
+
+<p>이 데이터셋이 만들어졌다면, 그 품질을 어떻게 측정할 것인가? 논문 Sec 4.3.3은 기존 metric을 정면으로 거부한다.</p>
+
+<p><strong>BLEU / METEOR / CIDEr</strong>는 표면적 n-gram 일치도만 측정한다. "ego should accelerate"와 "the vehicle accelerates"는 의미상 같지만 BLEU가 낮다. Reasoning quality 측정에 부적합.</p>
+
+<p><strong>GPT-5 free-form grading</strong>("0-5점을 매겨달라")은 hallucination에 취약하다. LLM judge가 자체적 편향으로 점수를 부여.</p>
+
+<p>해법은 <strong>True/False 분해 질문</strong>이다. CoC trace를 3개의 독립 subtask로 쪼갠다.</p>
+
+<div class="numbered-item"><strong>Q1. Driving decision 일치</strong>: "이 trace의 decision이 ground-truth decision과 일치하는가?" (T/F)</div>
+<div class="numbered-item"><strong>Q2. Causal factor presence</strong>: "trace에 언급된 causal factor가 실제 장면에 존재하는가?" (T/F per factor)</div>
+<div class="numbered-item"><strong>Q3. Cause-effect validity</strong>: "언급된 factor가 실제로 decision의 원인으로 타당한가?" (T/F)</div>
+
+<p>각 subtask는 hallucination이 끼어들 여지가 적은 binary classification이다. GPT-5 judge의 출력이 free-form score가 아닌 T/F가 되므로 consistency가 높아진다.</p>
+
+<p>결과:</p>
+
+<div class="callout">
+<div class="callout-title">정량적 근거</div>
+<ul>
+<li><strong>Human vs LLM judge alignment: 92%</strong> — T/F decomposition 덕분에 human annotator와 GPT-5 판정이 92% 일치.</li>
+<li><strong>구조화된 CoC trace가 free-form reasoning 대비 causal-relationship score를 +132.8% 향상</strong> — 이게 CoC 설계의 핵심 정량적 근거다.</li>
+</ul>
+</div>
+
+<p>정리하면 CoC는 (1) UI 수준에서 look-ahead bias를 차단하고, (2) closed-set decision + open-set components로 ambiguity를 줄이고, (3) True/False decomposition으로 평가까지 decoupled된 프로토콜이다. 이 프로토콜 전체가 데이터셋 수준의 혁신이다.</p>
+
+<hr class="section-divider">
+<h1 id="sec-5-training">5. 학습 전략 — 3-stage pipeline</h1>
+
+<blockquote><em>"같은 모델을 같은 데이터로 학습해도, 학습 순서를 바꾸면 성능이 달라진다. Alpamayo의 학습 파이프라인은 세 단계의 <em>순서</em> 자체가 설계다."</em></blockquote>
+
+<p>Alpamayo의 학습은 세 단계로 구성된다.</p>
+
+<div class="motivation-chain">
+<div class="chain-title">Alpamayo 3-stage training pipeline</div>
+<div class="chain-step"><strong>Stage 1. Action modality injection</strong> — Cosmos-Reason에 trajectory 생성 능력을 주입. Dual representation 학습.</div>
+<div class="chain-step">→ <strong>Stage 2. SFT for reasoning elicitation</strong> — CoC 데이터로 "reasoning → action"의 조건화 관계를 학습.</div>
+<div class="chain-step">→ <strong>Stage 3. GRPO RL post-training</strong> — 3개 verifiable reward로 reasoning quality와 reasoning-action consistency를 동시 개선.</div>
+</div>
+
+<p>각 단계에 독립적 역할이 있다. 순서를 바꾸면 gradient flow가 끊어진다. 특히 Stage 3가 dual representation(Stage 1에서 도입)에 의존한다는 점이 전체 파이프라인의 결정적 연결 고리다.</p>
+
+<hr class="section-divider">
+
+<h2 id="sec-5-1-stage1">5.1 Stage 1 — Action Modality Injection</h2>
+
+<p>Cosmos-Reason은 원래 reasoning VLM이고 trajectory를 출력하지 않는다. 먼저 <em>trajectory를 출력하도록</em> 만드는 단계가 필요하다. 이 stage의 구체적 작업은 Section 3.3에서 이미 소개한 <strong>dual representation</strong>의 vocabulary 확장이다.</p>
+
+<ul>
+<li>기존 VLM vocabulary에 <strong>128개의 special tokens</strong> 추가 — 64 waypoints × 2 (a, κ) × uniform quantization bin.</li>
+<li>각 trajectory ground-truth를 Tikhonov-regularized inversion으로 $(a, \kappa)$ 시퀀스로 변환 후 quantize → token 시퀀스.</li>
+<li>동시에 <strong>continuous embedding</strong> (sinusoidal PE + MLP projection)도 학습. Flow matching expert의 입력.</li>
+</ul>
+
+<p>학습은 두 loss를 동시에 최소화한다.</p>
+
+<ul>
+<li>Discrete token에 대한 <strong>standard cross-entropy</strong>: $L_{\text{CE}} = -\sum_i \log p_\theta(\tau^{\text{discrete}}_i | \cdots)$</li>
+<li>Continuous trajectory에 대한 <strong>conditional flow matching loss</strong> $L_{\text{cfm}}$ (Section 3.3.3 Eq 6)</li>
+</ul>
+
+<p>왜 둘 다 필요한가의 네 가지 이유는 Section 3.3.2에서 정리했지만, <em>학습 단계에서의</em> 역할을 재강조하면:</p>
+
+<div class="numbered-item"><strong>Discrete CE는 "언어 모델의 문법"을 유지</strong>한다. Reasoning 토큰과 trajectory 토큰이 동일 next-token-prediction loss 하에서 학습되므로, "reasoning이 이렇게 끝나면 다음에 어떤 trajectory token이 와야 하는가"가 자연스럽게 학습된다.</div>
+
+<div class="numbered-item"><strong>Flow matching은 "연속 dynamics"를 학습</strong>한다. Discrete 토큰은 quantization error가 있다. Flow matching expert는 discrete 학습이 놓치는 미세한 smoothness를 continuous domain에서 회복.</div>
+
+<p>이 단계 이후의 모델은 <em>trajectory를 뽑을 수는 있지만 reasoning 없이 뽑는다</em>. 말하자면 vanilla Alpamayo-VA에 가까운 상태.</p>
+
+<hr class="section-divider">
+
+<h2 id="sec-5-2-stage2">5.2 Stage 2 — SFT for Reasoning Elicitation</h2>
+
+<p>이제 CoC 데이터(Section 4에서 구축한 것)를 가지고 <strong>reasoning → action</strong>의 조건화를 학습시킨다. 토큰 시퀀스는 Section 3 서두에 기술한 대로:</p>
+
+<p>$$[\mathbf{o}_{\text{image}},\ \mathbf{o}_{\text{egomotion}},\ \textsc{Reason},\ \boldsymbol{\tau}]$$</p>
+
+<p>Input은 $\mathbf{o}$, target은 $\textsc{Reason}$과 $\boldsymbol{\tau}$ 양쪽. Standard autoregressive next-token prediction loss로 학습.</p>
+
+<h3 id="sec-5-2-1-sft-limits">5.2.1 SFT만으로는 부족한 네 가지 이유</h3>
+
+<p>논문 Sec 5.2가 명시하는 SFT의 한계. 이 한계들이 Stage 3 (RL)의 당위성이다.</p>
+
+<div class="numbered-item"><strong>(1) Data bias 학습</strong> — 아무리 CoC 라벨링이 엄격해도 annotator 집단의 체계적 편향은 남는다. SFT는 이 편향도 충실히 재현한다. "미국 운전 문화에서는 yellow light에서 보통 멈추지 않는다"는 통계적 패턴을 ego 입장의 rational policy로 학습할 수 있다.</div>
+
+<div class="numbered-item"><strong>(2) Long-tail에서 reasoning 붕괴</strong> — Long-tail scenario(VRU cut-in, construction, risky behavior 주변)에서 reasoning trace가 "Something is happening, ego should be careful"처럼 퇴화한다. 즉 학습 분포의 밀도가 낮은 곳에서 mode-averaging이 일어난다.</div>
+
+<div class="numbered-item"><strong>(3) Reasoning-action inconsistency</strong> — 가장 치명적. Reasoning이 "Yield to pedestrian"이라고 쓰고 trajectory가 accelerate하는 mismatch가 일어난다. SFT는 각 토큰의 conditional likelihood만 최대화하므로, 두 modality 간 <em>joint consistency</em>를 명시적으로 보장하지 않는다.</div>
+
+<div class="numbered-item"><strong>(4) Reasoning quality가 proxy</strong> — Cross-entropy는 "얼마나 expert와 비슷한 토큰을 뽑는가"를 측정할 뿐, "얼마나 좋은 reasoning인가"를 직접 측정하지 않는다. Expert도 완벽하지 않으므로 SFT의 asymptotic 목표점이 expert와 같은 실력이지 그보다 나은 실력이 아니다.</div>
+
+<p>이 네 가지가 SFT의 구조적 한계다. RL은 이 네 한계를 <em>verifiable reward</em>라는 전혀 다른 신호로 우회한다.</p>
+
+<hr class="section-divider">
+
+<h2 id="sec-5-3-stage3">5.3 Stage 3 — GRPO RL Post-Training</h2>
+
+<h3 id="sec-5-3-1-grpo">5.3.1 왜 GRPO인가</h3>
+
+<p>DeepSeek-R1이 사용한 <strong>Group Relative Policy Optimization</strong> (Shao et al. 2024, <a href="https://arxiv.org/abs/2402.03300" target="_blank" rel="noopener" class="ref-link">arXiv:2402.03300</a>)을 채택했다. PPO와 비교한 장점:</p>
+
+<ul>
+<li><strong>Value critic 불필요</strong>: PPO는 별도 critic 네트워크로 baseline을 추정하지만, GRPO는 <em>같은 prompt에서 여러 rollout을 뽑고 그 안에서 상대 advantage를 계산</em>. critic 제거로 메모리 반감.</li>
+<li><strong>Group-relative advantage가 언어 모델 RL에 적합</strong>: 절대 보상값의 스케일이 불안정한 언어 모델 rollout에서 <em>same-prompt에서의 순위</em>가 더 신뢰 가능한 신호.</li>
+</ul>
+
+<p>논문 Eq 10에 제시된 GRPO objective (분석 문헌 기준 정리):</p>
+
+<p>$$\mathcal{L}_{\text{GRPO}}(\theta) = -\,\mathbb{E}_{\tau_i \sim \pi_\theta}\!\left[ \frac{\exp(\beta A_i)}{\sum_j \exp(\beta A_j)}\Big( \log \pi_\theta(\tau_i)\, -\, \lambda_{\text{KL}}\,\mathrm{KL}\big[\pi_\theta(\cdot)\,\|\,\pi_{\text{ref}}(\cdot)\big] \Big) \right]$$</p>
+
+<p>여기서 $A_i = r_i - \bar{r}$는 group 안에서의 relative advantage, $\pi_{\text{ref}}$는 Stage 2 체크포인트. $\lambda_{\text{KL}}$-weighted KL term이 "language prior를 잊지 않게" 하는 안전장치. catastrophic forgetting 방지와 reward hacking 억제의 이중 역할을 한다.</p>
+
+<p>핵심 포인트: <strong>discrete trajectory token 표현이 있기에 gradient가 reasoning과 action 양쪽으로 동시에 흐른다</strong>. 만약 trajectory가 continuous만 있었으면 standard RL infra로 policy gradient를 태우기 어려웠을 것. Dual representation의 진짜 가치가 여기서 드러난다.</p>
+
+<h3 id="sec-5-3-2-rewards">5.3.2 3중 Reward — 무엇을 측정할 것인가</h3>
+
+<p>GRPO의 reward는 세 항의 가중합 (논문 Sec 5.3.2).</p>
+
+<p>$$r = \lambda_{\text{reason}}\, r_{\text{reason}} + \lambda_{\text{cons}}\, r_{\text{cons}} + \lambda_{\text{traj}}\, r_{\text{traj}}$$</p>
+
+<h4>(A) Reasoning Quality Reward — $r_{\text{reason}}$</h4>
+
+<p>Large reasoning model critic (DeepSeek-R1 혹은 Cosmos-Reason 자체)이 rollout의 CoC trace를 채점한다. 평가 프로토콜은 Section 4.5와 동일한 <strong>True/False decomposition</strong>을 그대로 재사용한다:</p>
+
+<ul>
+<li>Decision correctness (T/F)</li>
+<li>Causal factor presence (T/F per factor)</li>
+<li>Cause-effect validity (T/F)</li>
+</ul>
+
+<p>세 sub-score의 가중합을 0-5 rubric으로 scale. 이 reward 혼자만 올리면 trace는 예뻐지지만 trajectory가 따로 놀 수 있다 — 다음 항이 필요한 이유.</p>
+
+<h4>(B) CoC-Action Consistency Reward — $r_{\text{cons}}$</h4>
+
+<p>가장 Alpamayo답고 노벨한 reward. 측정 절차:</p>
+
+<ol>
+<li>predicted trajectory를 <strong>meta-action 시퀀스로 변환</strong> (Table 5의 12종 — Gentle/Strong accelerate, Maintain speed, Stop, Steer left/right, Sharp steer 등).</li>
+<li>reasoning trace에서 decision (longitudinal + lateral)을 <strong>parse</strong>.</li>
+<li>meta-action과 parsed decision이 <strong>rule-based으로 match되는가</strong>를 binary로 판정. Match면 1, mismatch면 0.</li>
+<li>parse 실패 자체를 페널라이즈: reasoning이 구조적으로 쓰여 있지 않으면 consistency = 0.</li>
+</ol>
+
+<p>이 reward가 "yield라고 말하고 accelerate한다" 식의 mismatch를 직접 타격한다. +37% reasoning-action consistency 향상의 주된 drive.</p>
+
+<h4>(C) Low-Level Trajectory Quality Reward — $r_{\text{traj}}$</h4>
+
+<p>세 항의 조합 (논문 Eq 11):</p>
+
+<p>$$r_{\text{traj}} = -\,\lambda_{\text{L2}}\|\mathbf{x}_{\text{pred}} - \mathbf{x}_{\text{expert}}\|_2^2\, -\, \lambda_{\text{coll}}\,\mathbb{I}[\text{collision}(\mathbf{x}_{\text{pred}})]\, -\, \lambda_{\text{jerk}}\,J(\mathbf{x}_{\text{pred}})$$</p>
+
+<p>각 항의 역할이 명확히 분리되어 있다.</p>
+
+<ul>
+<li><strong>L2 imitation term</strong>: anchor 역할. Expert trajectory 근처를 유지시켜 RL의 catastrophic drift를 막는다.</li>
+<li><strong>Collision penalty</strong>: off-road·close-encounter 억제. Tab 8에서 확인되는 <strong>close-encounter rate −35% (17% → 11%)</strong>의 주 drive. Off-road rate는 4% vs 3%로 baseline과 comparable — close-encounter 개선이 훨씬 뚜렷하다.</li>
+<li><strong>Jerk regularization</strong>: $J(\cdot)$ = trajectory의 3차 미분 적분. Physically feasible + comfortable ride 보장.</li>
+</ul>
+
+<div class="callout info">
+<div class="callout-title">세 reward의 분업 구도</div>
+$r_{\text{reason}}$은 "잘 생각하는가", $r_{\text{cons}}$는 "생각과 행동이 같은가", $r_{\text{traj}}$는 "행동 자체가 타당한가"를 측정한다. 셋 중 하나만 써도 단독으로는 성공하지 못한다. 예컨대 $r_{\text{reason}}$만 쓰면 reasoning이 trajectory와 무관하게 떠돌고, $r_{\text{traj}}$만 쓰면 reasoning이 무의미해진다. 셋의 결합이 GRPO objective 안에서 Pareto-front를 형성한다.
+</div>
+
+<hr class="section-divider">
+
+<h2 id="sec-5-4-hig">5.4 High-Information-Gain Curation — RL을 어디에 적용할 것인가</h2>
+
+<p>Reward design만큼 중요한 건 "어떤 샘플에 RL을 적용할 것인가"의 문제다. 전체 CoC 데이터(700K+ traces)에 RL을 돌리면 계산 비용이 폭발한다. 논문 Sec 5.3.3의 <strong>High-Information-Gain (HIG) Curation</strong>은 다음 전략을 쓴다.</p>
+
+<p>각 샘플에 대해 두 분포를 비교한다.</p>
+
+<ul>
+<li><strong>Model's implicit distribution</strong>: 현재 모델의 logits에서 나오는 trajectory 분포 $p_\theta(\tau_i)$.</li>
+<li><strong>Reward's implicit distribution</strong>: reward를 Boltzmann transform한 분포 $p_{\text{reward}}(\tau_i) = \exp(\beta r_i) / \sum_j \exp(\beta r_j)$.</li>
+</ul>
+
+<p>두 분포의 <strong>KL divergence가 큰 샘플</strong>을 우선 선택. 즉 "모델이 자신있게 뽑았는데 reward가 형편없다"거나 그 역의 샘플이 HIG가 크다. 이런 샘플이 학습에서 가장 많은 정보를 준다는 information-theoretic 직관.</p>
+
+<p>실무적으로는 HIG 선택된 샘플 + 무작위 샘플을 섞어서 distributional diversity를 보존한다. 이게 RL compute budget을 수 배 줄이는 실용적 트릭이다. 논문 Sec 5.3.3은 이 curation 없이는 RL convergence가 훨씬 오래 걸린다고 명시.</p>
+
+<hr class="section-divider">
+
+<h2 id="sec-5-5-infra">5.5 Post-training Infrastructure — 한 가지 디테일</h2>
+
+<p>논문 Sec 5.3.4는 간략히 언급하지만 중요한 디테일이 있다: RL 단계에서 <strong>flow-matching action expert는 frozen</strong>이다. 즉 reasoning tokens와 discrete trajectory tokens만 업데이트된다. 그 후 expert는 새로운 reasoning에 condition되어 자연스럽게 적응한다.</p>
+
+<p>왜 expert를 freeze하는가? 두 가지 이유.</p>
+
+<ul>
+<li><strong>Infra 단순화</strong>: standard policy gradient 스택(vLLM-based rollout + reward model 호출)이 flow matching과 호환되지 않는다. Discrete token rollout만 RL에 태우면 기존 LLM RL 인프라를 그대로 재활용 가능.</li>
+<li><strong>Stability</strong>: expert를 같이 학습시키면 reward hacking이 trajectory level에서 일어날 여지가 커진다 — "보기에는 smooth하지만 실제론 reward metric만 맞춰놓은" trajectory로 붕괴.</li>
+</ul>
+
+<hr class="section-divider">
+
+<h2 id="sec-5-6-results">5.6 결과 — 숫자로 보는 RL의 기여</h2>
+
+<p>Abstract와 Table 9 기준의 핵심 수치들을 이 단계에 귀속되는 것만 추려보면:</p>
+
+<div class="table-wrapper">
+<table>
+<thead><tr><th>지표</th><th>SFT only</th><th>SFT + GRPO</th><th>상대 개선</th></tr></thead>
+<tbody>
+<tr><td>Reasoning quality (LRM critic 0-5 rubric)</td><td>3.1</td><td>4.5</td><td>+45%</td></tr>
+<tr><td>Reasoning-action consistency (rule-based binary)</td><td>0.62</td><td>0.85</td><td>+37%</td></tr>
+<tr><td>Close-encounter rate (closed-loop)</td><td>6.9%</td><td>3.7%</td><td>−46% (실제 Tab 8 수치는 −25%로 보고)</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>두 가지 해석:</p>
+
+<ul>
+<li><strong>45% + 37%는 RL 덕분만이 아닌 "SFT 위에 RL이 추가로 기여한 margin"</strong>이라는 점에 주의. CoC 데이터 자체의 기여는 Tab 6/7의 meta-action vs CoC 비교(Section 7에서 다룸)에 담겨 있다.</li>
+<li><strong>close-encounter 개선이 reasoning quality 개선보다 작다</strong>는 건 "reasoning을 좋게 만드는 것이 안전성으로 완전히 전이되지 않는다"는 함의. 이게 Section 9의 비판적 평가 지점 중 하나가 된다.</li>
+</ul>
+
+<p>RL post-training 이후 모델이 <em>Alpamayo 1.5</em>로 공개된다 (R1 논문의 초기 10B 공개 버전은 SFT까지만). 즉 5.3의 실험 수치는 "논문은 냈지만 공개 모델에는 반영 안 된" 상태가 2025년 연말까지 지속되었고, 2026.03.19에서야 RL 가중치가 풀렸다.</p>
+
+<hr class="section-divider">
+<h1 id="sec-6-vs-pi">6. Alpamayo vs π 시리즈 — VLA 표준과 AD 특화의 병치</h1>
+
+<blockquote><em>"매니퓰레이션 VLA의 문법을 모르는 상태에서 Alpamayo만 읽으면 'AD 논문'으로 보이지만, π 시리즈와 병치하면 둘이 같은 책의 다른 장이라는 게 드러난다."</em></blockquote>
+
+<p>Physical Intelligence의 π 시리즈(π0 2024.10, π0.5 2025.04, π*0.6 2025.11)는 매니퓰레이션 VLA의 사실상의 표준으로 자리잡았다. Alpamayo는 이 계보를 AD 도메인에 가져오면서 <em>무엇을 그대로 두고 무엇을 바꾸었는가</em>를 보는 것이 Alpamayo의 설계 선택을 이해하는 가장 빠른 길이다.</p>
+
+<hr class="section-divider">
+
+<h2 id="sec-6-1-same">6.1 같은 것 — VLA 합의에 순응</h2>
+
+<p>Alpamayo가 π 시리즈와 <em>공유</em>하는 5가지 문법.</p>
+
+<div class="numbered-item"><strong>(1) VLM backbone + Flow Matching action expert.</strong> π0 (<a href="https://arxiv.org/abs/2410.24164" target="_blank" rel="noopener" class="ref-link">arXiv:2410.24164</a>)이 연 공식 — PaliGemma + flow matching decoder. Alpamayo는 Cosmos-Reason + flow matching decoder로 같은 공식을 따른다. 2024년 말 이후 모든 "VLM + generative action head" 조합의 뿌리.</div>
+
+<div class="numbered-item"><strong>(2) Dual-system 아키텍처.</strong> System 2 (VLM, 느린 사고) + System 1 (action expert, 빠른 반응). π0는 parallel dual-system, Alpamayo는 cascade dual-system — topology는 다르지만 큰 틀은 같다.</div>
+
+<div class="numbered-item"><strong>(3) Diffusion 계열 continuous trajectory 생성.</strong> Multi-modal action 분포를 표현하기 위한 연속 생성 모델. DDPM → DDIM → Flow Matching의 계보에서 둘 다 flow matching을 선택.</div>
+
+<div class="numbered-item"><strong>(4) SFT → RL 후처리 파이프라인.</strong> π*0.6 (<a href="https://arxiv.org/abs/2511.14759" target="_blank" rel="noopener" class="ref-link">arXiv:2511.14759</a>)의 advantage conditioning과 Alpamayo의 GRPO post-training은 구현은 다르지만 <em>"SFT baseline 위에 policy gradient를 얹는다"</em>는 철학이 동일.</div>
+
+<div class="numbered-item"><strong>(5) Reasoning tokens 도입.</strong> ECoT (<a href="https://arxiv.org/abs/2407.08693" target="_blank" rel="noopener" class="ref-link">arXiv:2407.08693</a>)와 CoT-VLA (<a href="https://arxiv.org/abs/2503.22020" target="_blank" rel="noopener" class="ref-link">arXiv:2503.22020</a>)의 계보. π 시리즈에서도 π0.5가 reasoning token을 부분적으로 실험했고, Alpamayo는 이를 central 기능으로 승격.</div>
+
+<p>즉 Alpamayo는 <strong>매니퓰레이션 VLA 2024-2025 합의를 그대로 수용</strong>한다. 이 점이 중요하다 — AD와 매니퓰레이션의 도메인 갭에도 불구하고 아키텍처 문법이 공유된다는 것은, VLA가 점차 <em>embodiment-agnostic</em>해지고 있다는 증거다.</p>
+
+<hr class="section-divider">
+
+<h2 id="sec-6-2-different">6.2 다른 것 — AD 도메인 특화의 6차원</h2>
+
+<p>도메인이 바뀌면서 바꾼 것 6가지.</p>
+
+<div class="table-wrapper">
+<table>
+<thead><tr><th>차원</th><th>π 시리즈 (매니퓰레이션)</th><th>Alpamayo (자율주행)</th></tr></thead>
+<tbody>
+<tr>
+<td><strong>Action space</strong></td>
+<td>7-DoF joint + gripper (연속 제어값)</td>
+<td>Trajectory waypoints (BEV 상 6초 future, 10Hz, 64 waypoints). 하위 controller가 MPC/PID로 실행.</td>
+</tr>
+<tr>
+<td><strong>제어 주파수</strong></td>
+<td>20-50Hz (조작) / 120Hz (GR00T)</td>
+<td>수-10Hz trajectory replan. 하위 controller는 더 높은 주파수.</td>
+</tr>
+<tr>
+<td><strong>Reasoning의 중심성</strong></td>
+<td>Optional. ECoT는 실험적, π0/π0.5의 reasoning은 부수적.</td>
+<td><strong>Central axis</strong>. CoC가 dataset level에서 구축되고 reasoning-action consistency가 별도 RL reward.</td>
+</tr>
+<tr>
+<td><strong>Backbone 정체성</strong></td>
+<td>PaliGemma (범용 VLM). 외부 오픈 모델 사용.</td>
+<td><strong>Cosmos-Reason</strong> (Physical AI 특화 VLM). NVIDIA 자사 생태계의 일부.</td>
+</tr>
+<tr>
+<td><strong>배포 철학</strong></td>
+<td>로봇에 직접 탑재 목표. π 시리즈 자체가 제품.</td>
+<td><strong>Teacher 모델</strong>. Distill 후 DRIVE Thor 등에 배포 전제.</td>
+</tr>
+<tr>
+<td><strong>Safety 강조</strong></td>
+<td>SafeVLA류 constraint를 loss에 내재화. 주로 collision avoidance.</td>
+<td>35% close-encounter reduction(abstract)을 <em>명시적 안전 지표</em>로. L4 인증·규제 대응 target.</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<hr class="section-divider">
+
+<h2 id="sec-6-3-interpretation">6.3 해석 — 세 가지 깊은 차이</h2>
+
+<p>위 표의 6차원 중 3개가 특히 철학적으로 깊은 차이를 보인다.</p>
+
+<h3 id="sec-6-3-1-reasoning">6.3.1 Reasoning의 중심성</h3>
+
+<p>π 시리즈는 대부분의 매니퓰레이션 task가 <em>절차적</em>이다 — "컵을 집어서 접시 위에 놓는다"는 과정이 명시적 reasoning 없이도 패턴 매칭으로 충분히 학습된다. 그래서 π 시리즈에서 reasoning은 optional.</p>
+
+<p>반면 자율주행의 long-tail scenario는 <em>인과적</em>이다 — "앞차가 왜 갑자기 섰는지(reason)"를 이해해야 "내가 어떻게 반응할지(action)"가 안전해진다. 그래서 Alpamayo는 reasoning을 optional이 아닌 <em>central axis</em>로 올렸다.</p>
+
+<p>이 차이가 CoC라는 <em>데이터셋 수준 인과 구조</em>가 π 시리즈에는 없고 Alpamayo에만 있는 이유다. π 시리즈는 ECoT 스타일의 pretraining scale reasoning으로 충분하지만, Alpamayo는 scenario별로 "왜 그랬는가"의 causal chain을 명시적으로 라벨링해야 한다.</p>
+
+<h3 id="sec-6-3-2-deploy">6.3.2 배포 철학 — 직접 탑재 vs Teacher 전략</h3>
+
+<p>π 시리즈는 Physical Intelligence가 자체적으로 로봇에 탑재해서 판매하는 <em>제품</em>이다. 모델 공개는 "로봇의 Android" 포지셔닝을 위한 마케팅이자 생태계 확보다.</p>
+
+<p>Alpamayo는 <em>teacher 모델 전략</em>을 명시한다. 10B 크기로는 실제 차량 온보드 배포가 현실적이지 않다 (DRIVE Thor의 TOPS로도 latency가 타이트). 대신 Alpamayo가 "양질의 reasoning + trajectory supervision"을 생성해서, 이를 distill한 작은 모델(~1B)이 실제 차량에 탑재된다는 설계. 논문 Sec 6.7의 on-vehicle 테스트도 RTX 6000 Pro Blackwell을 탑재한 테스트 플랫폼이지 양산 차량이 아니다.</p>
+
+<p>이 전략은 OXE(<a href="https://arxiv.org/abs/2310.08864" target="_blank" rel="noopener" class="ref-link">arXiv:2310.08864</a>)가 매니퓰레이션에서 한 역할과 유사하다 — 공통 pretraining corpus + 각 로봇별 fine-tune. Alpamayo는 AD 도메인에서 이 패턴을 시도한다.</p>
+
+<h3 id="sec-6-3-3-backbone">6.3.3 Backbone 정체성 — 범용 VLM vs 도메인 VLM</h3>
+
+<p>π 시리즈의 PaliGemma 사용은 "인터넷 스케일 지식을 로봇 도메인으로 전이한다"는 RT-2 계보의 논리다. 이미지·텍스트 일반 지식이 object grounding과 low-level manipulation에 재활용된다.</p>
+
+<p>Alpamayo의 Cosmos-Reason 사용은 한 단계 더 나아간 논리다 — <em>Physical AI 특화 pretraining이 일반 VLM보다 embodied task에 유리하다</em>는 가설을 테스트한다. Section 3.2.2에서 본 LingoQA 66.2% vs 62.2%가 이 가설의 정량적 검증이다.</p>
+
+<p>이 차이는 2026년 이후의 VLA 연구 방향을 암시한다 — 매니퓰레이션에서도 "generic VLM + fine-tune"에서 "embodied VLM pretrain"으로 패러다임이 이동할 가능성.</p>
+
+<hr class="section-divider">
+
+<h2 id="sec-6-4-parallels">6.4 버전 궤적의 평행 — π0→π0.5→π*0.6 vs VA→R1→1.5</h2>
+
+<p>두 시리즈는 버전 진화의 단계도 거의 같다.</p>
+
+<div class="table-wrapper">
+<table>
+<thead><tr><th>단계</th><th>π 시리즈</th><th>Alpamayo</th><th>공통 주제</th></tr></thead>
+<tbody>
+<tr><td>v1</td><td>π0 (2024.10)</td><td>VA (2025 초)</td><td>VLM + Flow Matching 기본형</td></tr>
+<tr><td>v1.5</td><td>π0.5 (2025.04)</td><td>R1 / 1 (2025.10)</td><td>Hierarchy / Reasoning 추가, long-horizon 대응</td></tr>
+<tr><td>v2</td><td>π*0.6 (2025.11)</td><td>1.5 (2026.03)</td><td>RL post-training 실반영, steerability 강화</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>양쪽이 5-6개월 차이를 두고 <strong>같은 순서</strong>로 진화한다는 점이 VLA 분야의 <em>zeitgeist</em>를 보여준다 — scale → reasoning → RL → interactivity. 2026년 이후 v3 단계로 넘어갈 때 둘 모두가 <em>memory</em> 쪽으로 방향을 꺾을 가능성이 높다 (π 시리즈의 MEM 계열이 이미 시작, Alpamayo는 2026 말에 나올 것으로 추정).</p>
+
+<hr class="section-divider">
+<h1 id="sec-7-evaluation">7. 평가 — Open/Closed-loop 결과 정리</h1>
+
+<blockquote><em>"자율주행 VLA 논문을 읽을 때 숫자들이 눈에 들어오지 않는 이유는 무엇이 'open-loop improvement'이고 무엇이 'closed-loop reduction'인지가 뒤섞여서다. 여기서는 평가 프로토콜의 4개 층을 먼저 구분한다."</em></blockquote>
+
+<hr class="section-divider">
+
+<h2 id="sec-7-1-protocol">7.1 평가 프로토콜 4층</h2>
+
+<p>Alpamayo-R1의 평가(논문 Sec 6.1)는 네 층으로 구성된다. 각 층이 측정하는 것이 다르다.</p>
+
+<div class="table-wrapper">
+<table>
+<thead><tr><th>층</th><th>도구</th><th>데이터</th><th>주요 지표</th><th>무엇을 측정하는가</th></tr></thead>
+<tbody>
+<tr>
+<td>Open-loop</td>
+<td>Trajectory prediction</td>
+<td>PhysicalAI-AV (937 challenging samples)</td>
+<td>minADE₆@3s, minADE₆@6.4s</td>
+<td>Single-step planner 정확도</td>
+</tr>
+<tr>
+<td>Closed-loop</td>
+<td>AlpaSim + NuRec 복원</td>
+<td>910 scenarios</td>
+<td>AlpaSim Score, Off-road rate, Close-encounter rate</td>
+<td>Compounding error + safety</td>
+</tr>
+<tr>
+<td>On-vehicle</td>
+<td>실차 urban deployment</td>
+<td>자체 fleet</td>
+<td>End-to-end latency (99ms), 완주율</td>
+<td>실배포 준비도</td>
+</tr>
+<tr>
+<td>Ablation</td>
+<td>모델 구성 요소별 제거 실험</td>
+<td>PhysicalAI-AV</td>
+<td>각 metric 상대 변화</td>
+<td>어떤 컴포넌트가 얼마나 기여하는가</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<p>핵심 차이 한 문장: <strong>open-loop은 "planner 정확도", closed-loop은 "실제 안전성"을 측정한다</strong>. 두 지표는 상관관계가 있지만 동일하지 않다 — open-loop에서 우수해도 closed-loop에서 compounding error로 무너질 수 있다.</p>
+
+<hr class="section-divider">
+
+<h2 id="sec-7-2-openloop">7.2 Open-loop: minADE₆ — 12% 개선의 정체</h2>
+
+<h3 id="sec-7-2-1-metric">7.2.1 minADE₆ 정의</h3>
+
+<p>6 sample에서 minimum average displacement error. 즉 모델이 6개 trajectory hypothesis를 내고, 그 중 GT와 가장 가까운 것의 평균 거리.</p>
+
+<p>$$\text{minADE}_6 = \min_{k \in \{1,\ldots,6\}} \frac{1}{T}\sum_{t=1}^{T} \|\mathbf{x}_k^{\text{pred}}(t) - \mathbf{x}^{\text{GT}}(t)\|_2$$</p>
+
+<p>Horizon은 두 시점에서 측정 — <strong>3초</strong>(근미래, 반응적 결정)과 <strong>6.4초</strong>(장기, 전략적 계획). Alpamayo-R1 논문은 주로 @6s/@6.4s를 강조.</p>
+
+<h3 id="sec-7-2-2-results">7.2.2 Table 6/7의 핵심 비교</h3>
+
+<p>동일 모델(Alpamayo-R1 10B)에 대해 <strong>reasoning 종류를 바꾸면서</strong> 비교한다.</p>
+
+<div class="table-wrapper">
+<table>
+<thead><tr><th>시나리오</th><th>Trajectory-only baseline</th><th>+ Meta-action reasoning</th><th>+ CoC reasoning</th></tr></thead>
+<tbody>
+<tr><td>Nominal (일반 주행, Tab 6)</td><td>~0.79</td><td>~0.82</td><td>~0.83</td></tr>
+<tr><td>Challenging (rare events, Tab 7)</td><td>0.994</td><td>~0.93</td><td><strong>0.871</strong> (−12%)</td></tr>
+</tbody>
+</table>
+</div>
+
+<p><em>(값은 minADE₆@6.4s 기준. 숫자가 작을수록 좋음.)</em></p>
+
+<p>세 가지 해석.</p>
+
+<div class="numbered-item"><strong>(1) Nominal에서는 reasoning 효과가 미미</strong> (0.79 → 0.83 정도). "평범한 주행"은 pattern matching으로 충분. Reasoning을 더 써서 얻는 것보다 latency penalty가 크다.</div>
+
+<div class="numbered-item"><strong>(2) Challenging에서 극대화</strong> (0.994 → 0.871, 약 −12%). Abstract의 "up to 12% improvement"가 이 challenging bucket에서 나온 숫자다. 즉 12%는 전체 평균이 아닌 <em>rare scenario에서의 상한</em>이라는 점 주의.</div>
+
+<div class="numbered-item"><strong>(3) Meta-action &lt; CoC</strong>. "decision label만 출력"하는 것보다 "decision + causal chain"이 더 낫다 — chain-of-thought가 장식이 아니라 기능이라는 증거. 같은 맥락에서 CoC의 "closed-set + open-set" 이분법이 단순 meta-action 레이블보다 정보량이 많다는 함의.</div>
+
+<hr class="section-divider">
+
+<h2 id="sec-7-3-closedloop">7.3 Closed-loop: AlpaSim으로 재생되는 35% / 25%</h2>
+
+<h3 id="sec-7-3-1-alpasim">7.3.1 AlpaSim이 무엇인가</h3>
+
+<p>AlpaSim은 논문 Sec 6.1에 명시된 NVIDIA의 <strong>closed-loop end-to-end 시뮬레이터</strong>다 (NVIDIA et al. 2025). 핵심 특징:</p>
+
+<ul>
+<li><strong>Neural reconstruction 기반</strong>: 실제 주행 영상을 temporal 3D Gaussian Splatting으로 재구성 (NuRec). Pure synthetic (CARLA)과 달리 photo-realistic.</li>
+<li><strong>ego closed-loop</strong>: 모델이 예측한 trajectory로 ego가 실제로 움직이면, 다음 timestep의 관측이 달라진다. 이 compounding dynamics를 시뮬.</li>
+<li><strong>910 scenarios</strong>: 논문 기준 PhysicalAI-AV-NuRec 벤치마크.</li>
+</ul>
+
+<h3 id="sec-7-3-2-metrics">7.3.2 Closed-loop metric 3종</h3>
+
+<ul>
+<li><strong>Close-encounter rate</strong>: 다른 agent와 너무 가까워진 사건 발생률 (per km). 충돌은 아니지만 위험한 근접.</li>
+<li><strong>Off-road rate</strong>: 차선 이탈 / 주행 가능 영역 이탈 사건 발생률.</li>
+<li><strong>AlpaSim score</strong>: 두 가지 정의. (i) "event 사이 평균 주행 거리" (km), (ii) at-fault만 계산한 score.</li>
+</ul>
+
+<h3 id="sec-7-3-3-tab8">7.3.3 Table 8 결과</h3>
+
+<div class="table-wrapper">
+<table>
+<thead><tr><th>모델</th><th>Close-encounter Rate</th><th>Off-road Rate</th><th>AlpaSim Score (overall)</th></tr></thead>
+<tbody>
+<tr><td>Trajectory-only baseline</td><td>17%</td><td>3%</td><td>0.38</td></tr>
+<tr><td><strong>AR1 (SFT only)</strong></td><td><strong>11%</strong> (−35%)</td><td><strong>4%</strong> (comparable, 논문 원문 표현)</td><td><strong>0.50</strong> (+32%)</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>두 가지 관찰.</p>
+
+<ul>
+<li><strong>Close-encounter −35%, Off-road는 comparable</strong>. 즉 CoC reasoning은 "다른 agent와의 상호작용 (close-encounter)"에 특히 효과적이고, "정적 geometry 준수 (off-road)"에는 기여가 작다. 이는 CoC의 causal factor가 <em>dynamic agents</em> 중심으로 설계된 결과로 해석 가능. 논문 abstract가 명시적으로 보고한 safety 수치도 close-encounter −35% 한 가지뿐.</li>
+<li><strong>AlpaSim score 0.38 → 0.50, 즉 +32% 개선</strong>. Open-loop 12%보다 큰 폭. 이게 "CoC reasoning이 단지 planner 정확도를 올리는 게 아니라 error recovery 능력까지 개선한다"는 증거.</li>
+</ul>
+
+<hr class="section-divider">
+
+<h2 id="sec-7-4-rl-ablation">7.4 RL post-training ablation (Tab 9)</h2>
+
+<p>Section 5에서 소개한 3중 reward 각각의 기여를 Table 9가 분리한다. 논문은 <em>full ablation table은 제공하지 않지만</em>, 정성적 분석과 Fig 10-11의 failure mode 시각화로 각 reward의 고유 역할을 제시.</p>
+
+<div class="table-wrapper">
+<table>
+<thead><tr><th>Reward</th><th>기여하는 metric</th><th>실패 모드 (이 reward를 빼면)</th></tr></thead>
+<tbody>
+<tr>
+<td>Reasoning quality (0-5 rubric)</td>
+<td>+45% reasoning quality</td>
+<td>Hallucination — 장면에 없는 factor가 CoC에 등장 (Fig 10)</td>
+</tr>
+<tr>
+<td>CoC-action consistency (binary)</td>
+<td>+37% consistency</td>
+<td>"Yield라 말하고 accelerate" mismatch 재발 (Fig 11)</td>
+</tr>
+<tr>
+<td>Trajectory quality (L2 + coll + jerk)</td>
+<td>−35% close-encounter (17→11%), off-road는 comparable (3→4%) — close-encounter 개선이 주</td>
+<td>RL이 reasoning reward만 올리려다 trajectory가 드리프트</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<p>세 reward의 <em>boundary condition</em>이 선명하다는 점이 이 ablation의 메시지다 — 하나라도 빼면 뭔가가 무너진다.</p>
+
+<hr class="section-divider">
+
+<h2 id="sec-7-5-scaling">7.5 Scaling — 0.5B → 7B monotonic</h2>
+
+<p>논문 Sec 6.4.1의 VLM backbone scaling. 0.5B (DINOv2 + Qwen2.5-0.5B) → 3B (Qwen2.5-VL-3B) → 7B (Qwen2.5-VL-7B) → 10B (Cosmos-Reason 7B backbone + action expert).</p>
+
+<div class="table-wrapper">
+<table>
+<thead><tr><th>크기</th><th>minADE₆@6.4s</th><th>0.5B 대비</th></tr></thead>
+<tbody>
+<tr><td>0.5B</td><td>0.913</td><td>baseline</td></tr>
+<tr><td>3B</td><td>(중간값)</td><td>~−6%</td></tr>
+<tr><td>7B</td><td>0.812 (~)</td><td><strong>−11%</strong></td></tr>
+</tbody>
+</table>
+</div>
+
+<p>세 가지 해석.</p>
+
+<div class="numbered-item"><strong>(1) Monotonic 개선</strong>. AD 도메인에서도 VLM scaling law가 유효함을 보인 <em>드문 결과</em>. 이전에 Data Scaling Laws (<a href="https://arxiv.org/abs/2504.04338" target="_blank" rel="noopener" class="ref-link">arXiv:2504.04338</a>)가 "데이터 양"의 scaling을 보였다면, Alpamayo는 "모델 크기"의 scaling을 보인다.</div>
+
+<div class="numbered-item"><strong>(2) 10B에서의 추가 개선</strong>. Tab 10에 따르면 Alpamayo-R1-10B는 0.5B 대비 훨씬 큰 개선폭(~−30% 수준). 즉 10B는 Cosmos-Reason physical-AI pretraining이 scaling에 추가로 기여하는 구간.</div>
+
+<div class="numbered-item"><strong>(3) Saturation 경향은 아직 미보고</strong>. 0.5-7B 구간에서 log-linear로 보이지만, 그 이상의 scaling curve는 공개되지 않음. 10B 이상에서 어떤 궤적인지가 Alpamayo 차기 버전의 관전 포인트.</div>
+
+<hr class="section-divider">
+
+<h2 id="sec-7-6-ablation-arch">7.6 아키텍처 ablation — AR vs FM, Flex vs Triplane</h2>
+
+<p>Section 3에서 다룬 두 아키텍처 결정의 ablation이 각각 Tab 12, Tab 13에 있다.</p>
+
+<h3 id="sec-7-6-1-fm">7.6.1 Tab 12 — AR vs Flow Matching</h3>
+
+<p>동일 모델에서 trajectory decoder만 AR (discrete autoregressive, 128 tokens)과 FM (flow matching, 5 steps)로 바꿔서 비교.</p>
+
+<ul>
+<li><strong>성능</strong>: FM이 AR 대비 minADE6에서 거의 동등 (<em>negligible degradation</em>). 오히려 long-horizon에서 약간 우위.</li>
+<li><strong>Latency</strong>: AR 312 ms vs FM 99 ms. 3배 이상 차이 — 실시간성의 결정적 차이.</li>
+</ul>
+
+<p>이게 Section 3.3.3의 dual representation + flow matching decoder 선택의 정량적 근거다.</p>
+
+<h3 id="sec-7-6-2-flex">7.6.2 Tab 13 — Efficient vision encoding</h3>
+
+<p>Section 3.1의 Flex 20× 압축 주장을 뒷받침하는 표.</p>
+
+<div class="table-wrapper">
+<table>
+<thead><tr><th>방식</th><th>Tokens/timestep</th><th>상대 성능 (overall)</th></tr></thead>
+<tbody>
+<tr><td>Single-image</td><td>~1120</td><td>baseline</td></tr>
+<tr><td>Triplane (61M params)</td><td>~160</td><td>~−0.5% (동등)</td></tr>
+<tr><td><strong>Flex (61.6M params)</strong></td><td>~45</td><td><strong>+4%</strong></td></tr>
+</tbody>
+</table>
+</div>
+
+<p>파라미터 수는 거의 동일(~61M)하지만 token 수가 25배 차이. 같은 visual computation으로 <em>더 긴 history</em>를 볼 수 있다는 의미.</p>
+
+<hr class="section-divider">
+
+<h2 id="sec-7-7-onvehicle">7.7 On-vehicle — 99 ms, 실배포 가능성</h2>
+
+<p>Table 14와 Sec 6.7가 다루는 실차 테스트.</p>
+
+<ul>
+<li>NVIDIA RTX 6000 Pro Blackwell 탑재 테스트 플랫폼.</li>
+<li>Urban deployment, 실제 도심 주행.</li>
+<li>End-to-end 99 ms latency (Section 3.4의 breakdown 참조).</li>
+<li>Human intervention 없이 완주 가능.</li>
+</ul>
+
+<p>이 한 가지 항목이 "논문 → 제품" gap을 메우는 가장 강한 증거다. 경쟁 open-source VLA (OpenDriveVLA, SimLingo 등)는 대부분 simulation only인 반면, Alpamayo는 실차 영상을 공개한다. 단, 양산 차량이 아닌 테스트 플랫폼이라는 점은 Section 9의 비판적 평가에서 다시 다룬다.</p>
+
+<hr class="section-divider">
+
+<h2 id="sec-7-8-summary">7.8 한눈에 정리 — 다섯 개의 핵심 숫자</h2>
+
+<div class="callout">
+<div class="callout-title">Alpamayo-R1의 핵심 수치 (abstract + Tab 6/7/8/9)</div>
+<ul>
+<li><strong>+12% planning accuracy</strong> on challenging cases (open-loop, CoC vs traj-only)</li>
+<li><strong>−35% close-encounter rate</strong> (closed-loop Tab 8, AR1 vs baseline: 17% → 11%). Abstract에 명시된 주된 safety 수치.</li>
+<li><strong>Off-road rate comparable</strong> (closed-loop Tab 8: 3% → 4%). Close-encounter만큼 뚜렷하지 않음.</li>
+<li><strong>AlpaSim score 0.38 → 0.50</strong> (+32% overall closed-loop)</li>
+<li><strong>+45% reasoning quality</strong> (RL post-training vs SFT only, LRM critic)</li>
+<li><strong>+37% reasoning-action consistency</strong> (RL post-training vs SFT only, rule-based binary)</li>
+</ul>
+<p>추가: <strong>−11% minADE₆</strong> (scaling 0.5B → 7B), <strong>99 ms</strong> on-vehicle latency, <strong>20× token compression</strong> (Flex vs single-image), <strong>92% human alignment</strong> (CoC judge), <strong>+132.8% causal-relationship score</strong> (CoC vs free-form reasoning traces, Sec 4.3.3).</p>
+</div>
+
+<hr class="section-divider">
+<h1 id="sec-8-nvidia">8. NVIDIA AV 생태계 — 관련 논문 4편 미니 리뷰</h1>
+
+<blockquote><em>"Alpamayo 한 편만 보면 모델 논문이지만, 2024-2025년 NVIDIA가 낸 AV 논문 5편을 붙여 보면 풀스택 플랫폼 전략이 드러난다."</em></blockquote>
+
+<p>Alpamayo-R1은 독립 논문처럼 보이지만, 2024-2025년 NVIDIA가 축적한 AV 관련 논문의 <em>정점</em>에 가깝다. 아래 네 편이 Alpamayo의 직간접 계보를 이룬다. 각 편을 "Alpamayo의 어느 부분을 공급하는가"의 관점으로 본다.</p>
+
+<hr class="section-divider">
+
+<h2 id="sec-8-1-mcov">8.1 Mitigating Covariate Shift (2024.09, arXiv:2409.16663)</h2>
+
+<p><strong>NVIDIA AV의 pre-Alpamayo 원형.</strong> Alpamayo의 vision encoding 계보를 올라가면 만나는 논문 (<a href="https://arxiv.org/abs/2409.16663" target="_blank" rel="noopener" class="ref-link">arXiv:2409.16663</a>).</p>
+
+<h3 id="sec-8-1-1-idea">8.1.1 핵심 아이디어</h3>
+
+<p>End-to-end AD의 고질병인 <em>covariate shift</em> — 훈련 분포와 실제 주행 분포의 차이 — 를 <strong>latent world model</strong>로 완화한다.</p>
+
+<ul>
+<li>Ego 행동을 실행한 후의 <em>예상 관측</em>을 latent space에서 예측.</li>
+<li>이 latent prediction이 실제 관측과 일치하도록 보조 loss로 학습.</li>
+<li>효과: ego가 학습 분포 밖의 상태로 갔을 때도 latent가 그 상태를 표현할 수 있게 됨.</li>
+</ul>
+
+<h3 id="sec-8-1-2-dinov2">8.1.2 Alpamayo와의 연결 — multi-view perception 계보</h3>
+
+<p>이 논문은 <strong>multi-view cross-attention과 learned scene query 기반의 transformer perception encoder</strong>를 제안하고, 이 표현 위에 latent world model을 태우는 구조로 covariate shift를 완화한다. DINOv2 같은 specific foundation vision backbone을 명시하기보다, multi-view feature aggregation 자체를 AD 맥락에 맞게 설계한 것이 기여.</p>
+
+<p>Alpamayo 계보와의 연결은 "specific backbone 이식"이라기보다 <em>aggregation 철학</em>의 계승이다 — multi-view evidence를 시간·공간 축에서 통합하는 방식이 Alpamayo의 triplane/Flex tokenizer(Section 3.1)로 재해석된다. 즉 Alpamayo는 Mitigating Covariate Shift의 구체적 구현(transformer encoder + latent world model)을 그대로 채택하지 않고, 그 <em>설계 철학</em>만 이어받아 token 수 20× 압축이라는 배포 중심 목표로 재구성했다.</p>
+
+<p>한 줄 관계: <strong>Mitigating Covariate Shift는 Alpamayo의 vision 계보상 선행 NVIDIA AV 연구</strong>. Latent world model 아이디어는 Alpamayo에 직접 들어가지 않지만(Alpamayo는 world model-free), multi-view aggregation의 방법론적 전통은 이어진다. (Alpamayo-R1의 0.5B variant는 별도로 DINOv2 + Qwen2.5-0.5B 조합을 사용하지만, 이는 이 논문이 아닌 Alpamayo-R1 원 논문 Sec 6.4.1에서 독립적으로 도입된 선택이다.)</p>
+
+<hr class="section-divider">
+
+<h2 id="sec-8-2-scaling">8.2 Data Scaling Laws for E2E AD (2025.04, arXiv:2504.04338)</h2>
+
+<p><strong>Scaling law foundation.</strong> Alpamayo Sec 6.5.2의 "데이터 스케일링 실험"의 모태 논문 (<a href="https://arxiv.org/abs/2504.04338" target="_blank" rel="noopener" class="ref-link">arXiv:2504.04338</a>).</p>
+
+<h3 id="sec-8-2-1-idea">8.2.1 핵심 아이디어</h3>
+
+<p>"16시간 → 8192시간"의 주행 데이터 범위에서 E2E AD 모델의 성능이 어떻게 변하는지를 체계적으로 측정. 세 가지 관찰:</p>
+
+<ul>
+<li>성능은 <em>power law</em>로 개선: $\text{error} \propto D^{-\alpha}$, $\alpha \approx 0.3$.</li>
+<li>모델 크기와 데이터 양이 <em>상호 보완적</em>: 큰 모델일수록 데이터 효과가 크다.</li>
+<li>Long-tail scenario에서는 scaling 효과가 <em>증폭</em>: rare event에서는 더 많은 데이터가 더 강하게 기여.</li>
+</ul>
+
+<h3 id="sec-8-2-2-connection">8.2.2 Alpamayo와의 연결</h3>
+
+<p>Alpamayo-R1의 VLM scaling 실험(0.5B → 3B → 7B)은 <em>모델</em> 축의 scaling을 보이지만, 그 기저에 데이터 축의 scaling law가 깔려 있다는 것을 이 논문이 먼저 증명했다. 즉:</p>
+
+<ul>
+<li>Data Scaling Laws (2025.04) → "<em>더 많은 데이터가 쭉 작동한다</em>"를 확립.</li>
+<li>Alpamayo R1 (2025.10) → "<em>데이터 많고, 모델 크고, reasoning 있다면 long-tail이 뚜렷이 개선된다</em>"를 검증.</li>
+</ul>
+
+<p>Alpamayo-R1이 700K CoC traces로 학습하고 Alpamayo 1.5가 이를 3M으로 확장하는 것도 이 scaling law에 따른 자연스런 궤적이다.</p>
+
+<hr class="function-divider">
+
+<h2 id="sec-8-3-cosmos">8.3 Cosmos-Reason1 (2025.03, arXiv:2503.15558)</h2>
+
+<p><strong>Alpamayo의 뇌.</strong> Section 3.2에서 이미 다뤘지만, 생태계 관점에서 한 번 더 (<a href="https://arxiv.org/abs/2503.15558" target="_blank" rel="noopener" class="ref-link">arXiv:2503.15558</a>).</p>
+
+<h3 id="sec-8-3-1-role">8.3.1 Physical AI 백본의 출발점</h3>
+
+<p>Cosmos-Reason1이 <em>어떤 논문인가</em>를 두 측면에서 요약:</p>
+
+<ul>
+<li><strong>Ontology 기반 VQA</strong>: Space/Time/Fundamental Physics 16 subcategories × 수백만 VQA. 일반 VLM이 "이 사진에 뭐가 있는가"만 답한다면, Cosmos-Reason은 "이 physics scene에서 다음 timestep에 무엇이 일어나는가"까지 답하도록 학습.</li>
+<li><strong>SFT + RL 2단계 학습</strong>: 기본 language prior를 VLM에서 받고, physical-AI SFT로 도메인 특화, 그 후 RL로 reasoning quality 강화. 이 레시피가 그대로 Alpamayo에 이식된다.</li>
+</ul>
+
+<h3 id="sec-8-3-2-reason2">8.3.2 Cosmos-Reason2로의 업그레이드</h3>
+
+<p>2025.12에 공개된 Cosmos-Reason2는 Qwen3-VL-8B-Instruct 기반으로 <em>base architecture를 최신 Qwen 세대로 승격</em>. 256K context + 2D/3D localization + timestamp precision 강화. Alpamayo 1.5가 이를 백본으로 사용한다.</p>
+
+<p>왜 이 업그레이드가 중요한가: Cosmos-Reason1은 Qwen2.5-VL-7B-Instruct를 post-train한 derivative였고, Cosmos-Reason2는 그보다 최신의 Qwen3-VL-8B-Instruct를 post-train한 derivative다. 즉 기반 아키텍처가 같은 Qwen 계보지만 세대가 올라갔고, HuggingFace transformers 기본 스택으로 그대로 fine-tune 가능한 형식은 양쪽 모두 유지된다. 업그레이드의 실질적 이득은 context length(256K)·spatial localization·timestamp precision 강화에 있다.</p>
+
+<hr class="section-divider">
+
+<h2 id="sec-8-4-road">8.4 RoaD (2025.12, arXiv:2512.01993)</h2>
+
+<p><strong>Alpamayo의 closed-loop 훈련 동반자.</strong> (<a href="https://arxiv.org/abs/2512.01993" target="_blank" rel="noopener" class="ref-link">arXiv:2512.01993</a>)</p>
+
+<h3 id="sec-8-4-1-idea">8.4.1 핵심 아이디어</h3>
+
+<p>Closed-loop SFT의 실용적 프로토콜. Open-loop SFT만으로는 compounding error 문제를 못 잡는다는 관찰에서 출발.</p>
+
+<ul>
+<li>AlpaSim 시뮬 안에서 ego rollout → 실패 모드 수집 → 재학습.</li>
+<li>이 iteration으로 <strong>AlpaSim Score +41%, Collision rate −54%</strong>.</li>
+</ul>
+
+<h3 id="sec-8-4-2-connection">8.4.2 Alpamayo와의 관계</h3>
+
+<p>Alpamayo가 "모델" 논문이라면 RoaD는 "deployment" 논문이다. 두 편이 stackable한 관계:</p>
+
+<ul>
+<li>Alpamayo-R1 → open-loop SFT + RL 베이스 모델 확보.</li>
+<li>RoaD → 그 위에 closed-loop re-labeling으로 실배포 적응.</li>
+</ul>
+
+<p>즉 Alpamayo 1.5가 실차 distillation으로 배포될 때는 RoaD 류의 closed-loop loop이 같이 돌아간다고 봐야 자연스럽다. 2026년 이후 NVIDIA AV 스택은 "Alpamayo (teacher) + distilled student + RoaD-style closed-loop adaptation"의 3단 조합으로 그려진다.</p>
+
+<hr class="section-divider">
+
+<h2 id="sec-8-5-stack">8.5 풀스택 플랫폼으로 읽기</h2>
+
+<p>네 편을 합쳐 보면 NVIDIA의 AV VLA 스택이 모듈 단위로 보인다.</p>
+
+<div class="motivation-chain">
+<div class="chain-title">NVIDIA AV VLA 풀스택 — 논문 수준 모듈</div>
+<div class="chain-step"><strong>Vision foundation</strong> — Mitigating Covariate Shift (2024.09) → multi-view cross-attention + latent world model. Alpamayo vision 계보의 선행 NVIDIA AV 연구.</div>
+<div class="chain-step">→ <strong>VLM brain</strong> — Cosmos-Reason1 (2025.03) → Cosmos-Reason2 (2025.12). Alpamayo의 Brain.</div>
+<div class="chain-step">→ <strong>Scaling foundation</strong> — Data Scaling Laws (2025.04). "scaling이 먹힌다"를 보장.</div>
+<div class="chain-step">→ <strong>Action + Reasoning policy</strong> — Alpamayo-R1 (2025.10) → Alpamayo 1 (CES 2026) → Alpamayo 1.5 (2026.03). Teacher 모델.</div>
+<div class="chain-step">→ <strong>Closed-loop deployment</strong> — RoaD (2025.12) + AlpaSim (2025). 실환경 적응.</div>
+<div class="chain-step">→ <strong>Hardware target</strong> — DRIVE Thor / Blackwell. Student 모델이 탑재될 플랫폼.</div>
+</div>
+
+<h3 id="sec-8-5-1-implication">8.5.1 의미 — 왜 이 생태계 시각이 중요한가</h3>
+
+<p>세 가지 해석.</p>
+
+<div class="numbered-item"><strong>(1) Alpamayo의 노벨티 평가는 생태계 내에서만 가능</strong>. 개별 기여(CoC / GRPO / FM decoder)는 incremental이지만, <em>위 6개 모듈을 한 번에 묶어 공개한 것</em>이 진정한 기여다. 이 점이 Section 9의 "플랫폼 플레이" 진단의 근거.</div>
+
+<div class="numbered-item"><strong>(2) 각 모듈이 서로를 강화한다</strong>. Cosmos-Reason이 physical-AI pretraining을 제공하면, Alpamayo가 reasoning-heavy 학습에서 이득을 보고, RoaD가 closed-loop에서 그 모델의 blind spot을 채운다. 개별 컴포넌트만 떼어 쓰면 효과가 반감.</div>
+
+<div class="numbered-item"><strong>(3) 학계의 접근 가능성이 가장 큰 의의</strong>. Waymo EMMA / Tesla FSD는 전체 스택이 closed다. NVIDIA는 최소한 논문 + 모델 weights + 시뮬레이터를 공개 — 학계가 모듈 하나하나를 실험·확장할 수 있다. 이게 2026년 이후 AD VLA 논문의 <em>절반 이상이 Alpamayo를 baseline으로 쓸 것</em>이라는 예측의 근거다.</div>
+
+<hr class="section-divider">
+<h1 id="sec-9-critical">9. 비판적 평가 — 노벨티 vs 플랫폼 플레이</h1>
+
+<blockquote><em>"Alpamayo는 몇 개의 참신한 발견과 다수의 <em>수렴적 선택</em>의 조합이다. 참신한 부분과 아닌 부분을 정직하게 분리하지 않으면, 자기 연구에 이 논문을 어떻게 포지셔닝할지 판단할 수 없다."</em></blockquote>
+
+<hr class="section-divider">
+
+<h2 id="sec-9-1-motivation">9.1 동기 사슬 복원 — 왜 이렇게 만들었는가</h2>
+
+<p>Alpamayo의 설계 결정을 하나의 motivation chain으로 복원해보면 <em>무엇이 독립된 novelty이고 무엇이 필연적 귀결인지</em>가 드러난다.</p>
+
+<div class="motivation-chain">
+<div class="chain-title">Alpamayo의 동기 사슬</div>
+<div class="chain-step"><strong>End-to-end IL의 long-tail 취약성</strong>(supervision sparse, causal understanding 부재)</div>
+<div class="chain-step">→ <strong>단순 trajectory prediction의 한계</strong>: "왜 그렇게 움직이는지" 설명 불가</div>
+<div class="chain-step">→ <strong>Reasoning VLA 도입</strong> (ECoT 계보)</div>
+<div class="chain-step">→ 그러나 <strong>기존 reasoning trace는 verbose, unstructured, causal-confused</strong></div>
+<div class="chain-step">→ <strong>CoC labeling framework</strong>: closed-set decision + open-set factor + causal locality + hybrid 10/90</div>
+<div class="chain-step">→ AR reasoning과 continuous trajectory의 <strong>modality 간극</strong></div>
+<div class="chain-step">→ <strong>Flow Matching action expert</strong>로 언어 추론을 연속 kinematic plan으로 bridging</div>
+<div class="chain-step">→ <strong>Imitation만으로는 reasoning quality 보장 안됨</strong></div>
+<div class="chain-step">→ <strong>RL post-training</strong>: reasoning quality + reasoning-action consistency를 verifiable reward로 분리 설계</div>
+</div>
+
+<p>이 사슬에서 <em>분기점이 되는 설계 결정</em>은 CoC의 도입과 reasoning-action consistency reward의 분리 둘이다. 나머지는 분기점 이후의 수렴적 선택에 가깝다.</p>
+
+<hr class="section-divider">
+
+<h2 id="sec-9-2-novel">9.2 진짜 노벨티 4개</h2>
+
+<p>본 서베이 관점에서 <em>AD VLA 서브필드 전체를 기준으로 새롭다</em>고 판정할 수 있는 기여 네 가지.</p>
+
+<div class="numbered-item"><strong>(1) Chain of Causation 라벨링 프로토콜.</strong> ECoT·CoT-VLA·Reason2Drive류가 <em>free-form reasoning</em>을 만들었다면, CoC는 "scene evidence → causal chain → driving decision"을 <strong>데이터셋 수준에서 closed 구조로 정의</strong>한다. closed-set + open-set + causal locality + hybrid 10/90 + True/False decomposition까지 전 프로토콜이 일관성 있게 설계된 것은 이 논문이 처음. 이건 의심의 여지 없이 새롭다.</div>
+
+<div class="numbered-item"><strong>(2) Reasoning-Action Consistency를 명시적 RL reward로 분리.</strong> π*0.6의 advantage conditioning이 "얼마나 좋은가"를 RL 신호로 썼다면, Alpamayo는 "<em>추론이 말한 바와 행동이 일치하는가</em>"를 <strong>별도 reward로 명시화</strong>. +45% reasoning quality와 +37% consistency를 따로 수치화한 건 드문 기여. 이 reward 설계는 다른 embodied AI 분야(VLN, social nav, manipulation)로도 직접 이식 가능한 일반 원칙.</div>
+
+<div class="numbered-item"><strong>(3) AR reasoning + Flow Matching trajectory의 명시적 architectural 연결.</strong> HybridVLA (<a href="https://arxiv.org/abs/2503.10631" target="_blank" rel="noopener" class="ref-link">arXiv:2503.10631</a>)가 철학적으로 제안한 "discrete semantic + continuous action"을 AD 도메인에서 완성. 특히 <em>KV-cache를 통한 reasoning conditioning</em> + <em>5-step flow matching</em>의 조합으로 99ms latency를 실현한 것은 구현 수준에서의 기여.</div>
+
+<div class="numbered-item"><strong>(4) Open teacher model 전략 + 풀스택 공개.</strong> Physical AI Dataset (1,727시간, 25개국) + AlpaSim 시뮬 + 모델 weights를 한 번에 공개. OXE가 매니퓰에서 한 역할을 AD에서 시도하는 구도. Waymo EMMA나 Tesla FSD와 달리 <strong>학계가 직접 접근 가능</strong>한 reference architecture를 처음으로 만들었다.</div>
+
+<hr class="section-divider">
+
+<h2 id="sec-9-3-not-novel">9.3 안 참신한 것 5개 — 수렴적 선택</h2>
+
+<p>같은 논리로, <em>다른 VLA 논문들이 이미 했거나 합의된</em> 것들을 솔직하게 분리한다.</p>
+
+<div class="numbered-item"><strong>(1) Dual-system + Flow Matching 아키텍처.</strong> GR00T N1, π0가 이미 확립. Alpamayo는 이를 AD에 "적용"한 것이지 architectural novelty는 아니다.</div>
+
+<div class="numbered-item"><strong>(2) Reasoning tokens 자체.</strong> ECoT (2024.07), CoT-VLA (2025.03)가 선행. CoC는 이것의 AD 특화 버전 + 라벨링 프로토콜.</div>
+
+<div class="numbered-item"><strong>(3) Cosmos-Reason backbone 사용.</strong> NVIDIA 내부 생태계 정합성이지 architectural novelty는 아니다. Physical AI VLM이 driving task에 유리하다는 결과는 좋지만, 이는 "domain-specific pretraining이 generic보다 낫다"는 이미 알려진 원칙의 재확인.</div>
+
+<div class="numbered-item"><strong>(4) Multi-stage training (SFT → RL).</strong> LLM의 InstructGPT → ChatGPT 경로를 그대로 따름. 통합 서베이 Insight 5에 이미 명시된 표준 레시피. GRPO 자체는 DeepSeek-R1이 먼저.</div>
+
+<div class="numbered-item"><strong>(5) Modular VLA with explicit guidance.</strong> Hu et al.의 AD-VLA 분류(<a href="https://arxiv.org/abs/2512.16760" target="_blank" rel="noopener" class="ref-link">arXiv:2512.16760</a>)에서 이미 한 축으로 존재. Alpamayo는 그 축의 대표 인스턴스지만 축 자체를 만든 건 아니다.</div>
+
+<hr class="section-divider">
+
+<h2 id="sec-9-4-priorities">9.4 Alpamayo가 밀고 있는 진짜 우선순위</h2>
+
+<p>이 논문이 표면적으로 내세우는 것과 실제로 최적화하는 것이 미묘하게 다르다. 솔직히 읽으면:</p>
+
+<div class="numbered-item"><strong>(1) Safety-critical long-tail에서의 interpretability.</strong> 가장 강하게 밀고 있는 공식 가치. L4 인증·규제 대응이 명시적 목표. 이것 자체는 설계의 중심축이다.</div>
+
+<div class="numbered-item"><strong>(2) GPU 판매량과 생태계 락인.</strong> 현실적으로 무시 못 할 동기. Cosmos-Reason → Alpamayo → AlpaSim → DRIVE Thor까지 Physical AI 풀스택을 묶는 포석. 이 동기를 논문이 직접 말하지는 않지만 전체 아키텍처 선택에 영향을 준다.</div>
+
+<div class="numbered-item"><strong>(3) Teacher 모델 전략 — 학습 &gt; 배포.</strong> 차량 직접 탑재는 distillation이 할 일이고, Alpamayo 자체는 "공부시키는 쪽"에 포지셔닝. 이건 통합 서베이 Section 2의 "플랫폼 스케일 오케스트레이션" 흐름과 정확히 일치하며, 10B 규모로 on-vehicle 양산이 현실적이지 않다는 것의 솔직한 인정.</div>
+
+<div class="numbered-item"><strong>(4) 실제 배포 가능성.</strong> 0.5B~7B 스케일링 결과 공개, real-time flow matching decoder 강조 — 그러나 <strong>10B 공개본은 RL 미적용</strong>이라는 점은 현실의 솔직한 고백. 완제품 최적화된 모델은 내부에 있다는 뜻.</div>
+
+<p>즉 Alpamayo는 "노벨티 극대화"보다 <strong>"AD에서 VLA 패러다임을 표준화하는 플랫폼 플레이"</strong>에 가깝다. 논문의 각 기여는 개별로는 incremental이지만, <em>묶음으로서의 생태계 제안</em>이 핵심이다.</p>
+
+<hr class="section-divider">
+
+<h2 id="sec-9-5-winner">9.5 Alpamayo가 최후의 승자가 될 수 있는가</h2>
+
+<h3 id="sec-9-5-1-yes">9.5.1 승자가 될 수 있는 시나리오</h3>
+
+<ul>
+<li><strong>풀스택 락인 성공 시</strong>: Cosmos-Reason → Alpamayo → Distilled AV Stack → DRIVE Thor 탑재의 통합이 성공하면, "VLA의 Android" 지위를 Waymo/Tesla보다 먼저 선점 가능. Physical Intelligence의 π 시리즈가 매니퓰에서 하려는 것을 NVIDIA가 AD에서 시도하는 구도.</li>
+<li><strong>Teacher 전략의 영리함</strong>: 직접 배포보다 "학계·산업계 모두가 쓰는 baseline" 포지션. Waymo·JLR·Lucid·Uber가 Alpamayo에 표시한 관심은 의미 있다.</li>
+</ul>
+
+<h3 id="sec-9-5-2-no">9.5.2 승자가 되기 어려운 이유 5가지</h3>
+
+<div class="numbered-item"><strong>(1) Closed-loop real-world 검증 부족.</strong> 서베이의 "프런티어 vs 오픈 격차" 문제. Waymo는 이미 수백만 마일 실주행 데이터. Alpamayo의 1,727시간은 출발점일 뿐.</div>
+
+<div class="numbered-item"><strong>(2) Non-commercial 라이선스.</strong> 실제 차량 탑재로 가려면 별도 상용 라이선스 협상. 학계·연구용 도구로 한정될 위험. Alpamayo 1.5도 weights는 여전히 non-commercial.</div>
+
+<div class="numbered-item"><strong>(3) RL post-training 버전 미공개 (초기 10B 기준).</strong> 논문의 핵심 기여 중 하나가 정작 최초 공개본엔 빠짐. 2026.03의 1.5에서야 풀림. 커뮤니티 기여·재현성이 수개월간 제한됐다.</div>
+
+<div class="numbered-item"><strong>(4) Tesla FSD (end-to-end) vs Waymo (modular) 어느 쪽에도 완전히 맞지 않는 "교사 모델" 포지션.</strong> 실 배포자가 주저할 수 있다. "거대 teacher + 작은 student"의 2-stage 파이프라인이 양산 차량 엔지니어링 파이프라인에 자연스러운 fit이 아니다.</div>
+
+<div class="numbered-item"><strong>(5) Teacher → Student distillation의 실증 부재.</strong> "Alpamayo 10B를 distill한 1B 모델이 실제로 잘 돌아간다"는 증명이 아직 논문 수준에 없다. 이 부분이 2026년 후속 논문의 가장 중요한 채워야 할 공백.</div>
+
+<hr class="section-divider">
+
+<h2 id="sec-9-6-conclusion">9.6 정직한 결론</h2>
+
+<div class="callout info">
+<div class="callout-title">Alpamayo는 "최후의 승자"가 아니라 "사실상의 표준"</div>
+Alpamayo는 <strong>"AD-VLA의 참조 아키텍처(reference architecture)"</strong>로 자리잡을 가능성은 매우 높지만, <strong>최후의 승자로 배포되는 모델</strong> 자체는 아닐 것이다. 2026년대 AD-VLA 논문의 <em>절반 이상이 Alpamayo를 baseline으로 사용</em>하는 식의 de facto standard가 현실적 귀결이다. 배포 성능은 Waymo·Tesla 등 closed 시스템이 당분간 앞서겠지만, 학계와 공개 커뮤니티의 공용어로는 Alpamayo가 자리를 차지할 것이다.
+</div>
+
+<p>이 판단이 독자에게 주는 실용적 시사점 두 가지:</p>
+
+<ul>
+<li><strong>자기 연구의 baseline으로 Alpamayo를 쓰는 것은 합리적</strong>이다 — 2026-2027 리뷰어에게 "왜 Alpamayo와 비교 안 했느냐"는 질문을 받을 가능성이 높다.</li>
+<li><strong>Alpamayo의 "안 참신한 것 5개"를 자기 논문의 novelty 축으로 삼지 말자</strong> — dual-system이나 reasoning token 자체는 이제 새로운 기여가 아니다. CoC의 <em>인과 구조</em>나 consistency reward의 <em>분리 설계</em> 원칙처럼 <em>프로토콜·데이터셋 수준</em>의 기여가 차별화 포인트다.</li>
+</ul>
+
+<hr class="section-divider">
+<h1 id="sec-10-implications">10. SLAM·Perception 연구실 관점에서의 함의</h1>
+
+<blockquote><em>"Alpamayo가 AD 논문이라는 이유로 SLAM·perception 배경의 박사과정 학생이 '내 연구와 무관하다'고 덮는 건 너무 아깝다. 6개의 원칙이 인접 분야에 그대로 이식된다."</em></blockquote>
+
+<p>본 챕터는 Alpamayo에서 읽어낼 수 있는 <em>방법론적 원칙</em>을 SLAM·perception·navigation 인접 분야에 일반화한다. 구체적인 랩 내부 프로젝트는 거론하지 않고, <em>방법론 수준의 유비</em>만 다룬다.</p>
+
+<hr class="section-divider">
+
+<h2 id="sec-10-1-causal-locality">10.1 Causal Locality = "관찰 가능성"의 데이터셋 수준 인코딩</h2>
+
+<p>CoC의 "관찰 가능한 history window 내 원인만 추출한다"는 원칙은 <strong>integrity monitoring 계열 연구</strong>와 정확히 같은 철학이다.</p>
+
+<ul>
+<li>Integrity monitoring은 "현재 관측만으로 결정한 pose가 장기적으로 drift하지 않을까"를 <em>관찰 가능한 신호만으로</em> 판단한다.</li>
+<li>CoC는 "현재 관측만으로 결정한 action이 장면의 실제 원인에 부합하는가"를 <em>미래 프레임을 차단한 채</em> 판단한다.</li>
+</ul>
+
+<p>둘 다 핵심은 "<em>미래에 드러날 정보를 현재의 근거로 역투영하지 않는다</em>"는 data 수준의 엄격함이다. SLAM 연구에서 silent drift detection 같은 주제를 다룰 때, CoC의 "Stage I UI가 2초 이후 프레임을 차단"하는 방식은 <em>데이터 수집 프로토콜 자체가 인과성을 강제하는</em> 참조 설계로 활용 가능하다.</p>
+
+<div class="callout">
+<div class="callout-title">이식 가능한 원칙</div>
+"데이터셋을 만들 때, annotator에게 미래 정보를 UI 수준에서 차단하라." 이 한 원칙이 SLAM의 integrity monitoring 류 annotated 데이터셋, perception의 uncertainty estimation 데이터셋, navigation의 causally grounded instruction 데이터셋 모두에 적용된다.
+</div>
+
+<hr class="section-divider">
+
+<h2 id="sec-10-2-dual-representation">10.2 Dual Representation (Discrete + Continuous) = Grounded Navigation 패턴</h2>
+
+<p>Section 3.3.2의 dual representation은 <em>AD 특유의 설계</em>로 보이기 쉽지만, 본질은 <strong>semantic anchoring + continuous execution</strong>의 분리다. 이 패턴은 grounded navigation 연구에 직접 매핑된다.</p>
+
+<ul>
+<li><strong>Discrete token</strong> = "turn right at landmark X" 같은 <em>언어 수준 명령</em>.</li>
+<li><strong>Continuous trajectory</strong> = 실제 <em>motion plan</em>.</li>
+</ul>
+
+<p>VLN에서 "click-to-instruction"이나 "point-to-language" 같은 조작을 다룰 때, landmark·waypoint를 discrete token으로 부여하고 trajectory를 flow matching으로 실행하는 구조가 자연스럽다. Alpamayo가 AD에서 이미 해 본 것.</p>
+
+<p>이 유비가 중요한 이유: <em>언어 grounding이 약할 때 continuous policy만 학습하면 pattern match에 빠진다</em>. Discrete anchoring이 "무엇을 했다"는 의미를 policy에 심는 역할을 한다. Alpamayo의 consistency reward가 이 안정성 장치까지 포함한 형태.</p>
+
+<hr class="section-divider">
+
+<h2 id="sec-10-3-hig">10.3 High-Information-Gain Curation — Budget-Limited Eval 일반 프레임워크</h2>
+
+<p>Section 5.4의 HIG curation은 RL의 샘플 선택법처럼 보이지만, 실제로는 <strong>제한된 compute/annotation budget을 어떻게 분배할 것인가</strong>의 일반 전략이다.</p>
+
+<p>일반화된 원칙:</p>
+
+<ul>
+<li>모델의 예측 분포 $p_\theta$와 reward(혹은 ground-truth) 분포 $p_{\text{GT}}$의 <strong>KL divergence가 큰 샘플</strong>이 information-theoretically 가장 유용.</li>
+<li>"모델이 자신 있게 틀린 샘플"을 우선적으로 평가하거나 추가 annotation.</li>
+</ul>
+
+<p>응용 사례 (일반화된 형태):</p>
+
+<ul>
+<li><strong>Benchmark 구축</strong>: 한정된 human annotator budget을 model failure에 집중. Model이 confident하게 맞춘 샘플은 자동 통과, unconfident는 human double-check.</li>
+<li><strong>Hard negative mining</strong>: embedding space에서 model이 confident하게 예측했지만 틀린 sample을 우선 학습.</li>
+<li><strong>Active learning</strong>: unlabeled pool에서 model uncertainty와 expected reward의 disagreement가 큰 샘플을 annotation 우선순위로.</li>
+</ul>
+
+<p>이 프레임워크는 budget이 빠듯한 연구실 환경에서 특히 유용하다 — compute/human-hour를 "information-rich" 샘플에 몰아주는 정량적 근거가 된다.</p>
+
+<hr class="section-divider">
+
+<h2 id="sec-10-4-tf-judge">10.4 LLM-Judge with True/False Decomposition — 평가 설계 원칙</h2>
+
+<p>Section 4.5에서 본 "free-form score → True/False decomposition" 전환은 <strong>embodied AI 분야의 subjective metric 설계 전반</strong>에 적용 가능하다.</p>
+
+<p>일반화된 레시피:</p>
+
+<ol>
+<li>측정하고 싶은 추상적 품질(reasoning quality, social compliance, instruction following fidelity, explanation faithfulness 등)을 여러 <strong>독립 subtask</strong>로 분해.</li>
+<li>각 subtask는 binary 혹은 low-cardinality categorical 판정으로 구성.</li>
+<li>LLM judge는 free-form score가 아닌 subtask별 T/F만 출력.</li>
+<li>전체 점수는 subtask 결과의 weighted sum 혹은 각각 보고.</li>
+</ol>
+
+<p>왜 이게 중요한가:</p>
+
+<ul>
+<li><strong>Hallucination 감소</strong>: T/F 판정은 free-form generation보다 LLM의 bias가 덜 스며든다.</li>
+<li><strong>Human alignment 향상</strong>: Alpamayo의 92%가 그 증거. 분해할수록 human judge와의 일치가 커진다.</li>
+<li><strong>Diagnostic value</strong>: 각 subtask에서 어느 축이 실패했는지가 드러나 모델 개선 방향이 명확.</li>
+</ul>
+
+<p>Social navigation의 "socially compliant" 판정, VLN의 "instruction-followed" 판정, SLAM의 "map consistency" 판정 모두 이 원리로 재설계 가능.</p>
+
+<hr class="section-divider">
+
+<h2 id="sec-10-5-scaling">10.5 Scaling Law 결과 — Compute Budget 계획 레퍼런스</h2>
+
+<p>Alpamayo의 0.5B → 7B monotonic 개선(−11% minADE)과 Data Scaling Laws (arXiv:2504.04338)의 "16h → 8192h" 범위 power law는, embodied AI 인접 분야에서 <strong>compute budget을 어떻게 쓸지 결정할 때의 참조점</strong>이 된다.</p>
+
+<p>실무적 함의:</p>
+
+<ul>
+<li><strong>모델 축 vs 데이터 축의 분배</strong>: Alpamayo 결과는 "두 축이 상보적이며 큰 모델일수록 데이터 효과가 크다"를 시사. budget이 작을 때는 데이터 축에 투자, 중간 이상에서는 모델 축 병행.</li>
+<li><strong>Long-tail에서의 scaling 증폭</strong>: rare event scenario에서 scaling 효과가 더 크다. 즉 hard case만 모아서 학습하는 것이 전체 데이터 확장보다 cost-effective할 수 있다 (HIG curation과 연결).</li>
+<li><strong>Saturation point 탐색</strong>: 0.5-7B 구간은 log-linear지만 10B+에서 saturation이 오는지가 다음 논문의 관전 포인트. 연구실 budget으로 3-7B 정도는 실험 가능.</li>
+</ul>
+
+<hr class="section-divider">
+
+<h2 id="sec-10-6-teacher-student">10.6 Teacher-Student Distillation — Foundation → 배포 모델의 일반 paradigm</h2>
+
+<p>Alpamayo의 teacher 모델 전략은 <strong>"학습 optimal scale"과 "배포 optimal scale"이 다르다</strong>는 현실적 원칙을 명시화한다.</p>
+
+<p>일반화:</p>
+
+<ul>
+<li>10B급 teacher = reasoning-rich, long-context, generic capability 중심. 인프라 풍부한 환경에서 학습.</li>
+<li>1B급 student = latency/power-constrained, task-specific. Edge device 배포.</li>
+<li>Distillation이 둘 사이의 지식 이동을 담당.</li>
+</ul>
+
+<p>인접 분야 응용:</p>
+
+<ul>
+<li><strong>SLAM backend</strong>: 오프라인 global optimization은 크게, 온라인 실시간 estimation은 작게.</li>
+<li><strong>Perception pipeline</strong>: training-time heavy feature extractor + test-time lightweight classifier.</li>
+<li><strong>Navigation policy</strong>: simulation teacher + embedded student의 분업.</li>
+</ul>
+
+<p>이 paradigm이 기존의 "단일 모델, 모든 용도"보다 현실적인 설계 원칙이라는 점을 Alpamayo가 AD 도메인에서 정당화했다.</p>
+
+<hr class="section-divider">
+
+<h2 id="sec-10-7-summary">10.7 정리 — 6개 원칙의 보편성</h2>
+
+<div class="callout info">
+<div class="callout-title">Alpamayo에서 증류되는 6개 일반 원칙</div>
+<ol>
+<li><strong>Causal Locality</strong>: 미래 정보를 UI 수준에서 차단하는 annotation 프로토콜.</li>
+<li><strong>Dual Representation</strong>: discrete semantic anchor + continuous execution의 분리.</li>
+<li><strong>HIG Curation</strong>: KL divergence 기반 샘플 우선순위.</li>
+<li><strong>True/False Decomposition</strong>: subjective metric을 binary subtask로 분해.</li>
+<li><strong>Scaling Law Awareness</strong>: 모델-데이터 축의 상보성과 long-tail 증폭.</li>
+<li><strong>Teacher-Student Paradigm</strong>: 학습·배포 scale의 명시적 분리.</li>
+</ol>
+<p>이 중 어느 하나도 AD-특화가 아니다. SLAM/perception/VLN/social navigation 연구에서 <em>방법론 수준의 참조점</em>으로 직접 차용 가능.</p>
+</div>
+
+<hr class="section-divider">
+<h1 id="sec-11-versions">11. Alpamayo 버전 진화 — VA → R1 → 1 → 1.5</h1>
+
+<blockquote><em>"모델의 한 스냅샷만 보면 '무엇'을 알 수 있지만, 버전 궤적을 보면 '어디로 가고 있는가'를 알 수 있다."</em></blockquote>
+
+<hr class="section-divider">
+
+<h2 id="sec-11-1-table">11.1 4단 버전 비교표</h2>
+
+<div class="table-wrapper">
+<table>
+<thead><tr>
+<th>축</th>
+<th>Alpamayo-VA (2025 초)</th>
+<th>Alpamayo-R1 (2025.10)</th>
+<th>Alpamayo 1 (CES 2026 / HF 2025.12)</th>
+<th>Alpamayo 1.5 (2026.03)</th>
+</tr></thead>
+<tbody>
+<tr>
+<td><strong>핵심 구성</strong></td>
+<td>Vision-Action 만</td>
+<td>VA + Reasoning (CoC + SFT + RL)</td>
+<td>R1의 리네이밍 / 제품명</td>
+<td>+ Navigation, Flexible cam, User QA</td>
+</tr>
+<tr>
+<td><strong>Backbone</strong></td>
+<td>초기 multi-cam encoder</td>
+<td>Cosmos-Reason1 7B (내부 aggregate 10B)</td>
+<td>Cosmos-Reason1 7B backbone + 2.3B action expert = 10B</td>
+<td><strong>Cosmos-Reason2 8B</strong> (Qwen3-VL 기반)</td>
+</tr>
+<tr>
+<td><strong>Reasoning</strong></td>
+<td>없음</td>
+<td>CoC 700K traces</td>
+<td>R1과 동일</td>
+<td>CoC 3M traces로 확장</td>
+</tr>
+<tr>
+<td><strong>RL 공개 여부</strong></td>
+<td>—</td>
+<td>논문에만 명시, 공개 weights에는 미적용</td>
+<td>SFT only</td>
+<td><strong>RL post-trained weights 공개</strong></td>
+</tr>
+<tr>
+<td><strong>Navigation guidance</strong></td>
+<td>없음</td>
+<td>없음</td>
+<td>없음</td>
+<td><strong>"turn left in 200m" 자연어 지원</strong></td>
+</tr>
+<tr>
+<td><strong>Camera flexibility</strong></td>
+<td>고정</td>
+<td>고정</td>
+<td>고정</td>
+<td>가변 + intrinsic/extrinsic 입력</td>
+</tr>
+<tr>
+<td><strong>User QA</strong></td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>자유형식 scene QA 지원</td>
+</tr>
+<tr>
+<td><strong>Scaling 실험</strong></td>
+<td>—</td>
+<td>0.5B / 3B / 7B / 10B 공개</td>
+<td>10B만 공개</td>
+<td>10B 공개, 2B 경량 별도</td>
+</tr>
+<tr>
+<td><strong>License</strong></td>
+<td>—</td>
+<td>non-commercial (weights)</td>
+<td>non-commercial</td>
+<td>non-commercial (weights) / repo Apache 2.0</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<hr class="section-divider">
+
+<h2 id="sec-11-2-trajectory">11.2 진화의 축 — 세 단계 질적 도약</h2>
+
+<p>위 표를 읽는 좋은 방법은 <em>세 차례의 질적 도약</em>으로 구조화하는 것이다.</p>
+
+<div class="numbered-item"><strong>도약 1. VA → R1 — "Reasoning을 central axis로 승격".</strong> Vision-Action 모델에 CoC + SFT + RL을 추가. "왜 그렇게 움직이는가"를 모델이 명시적 언어로 표현하고, 그것이 trajectory 생성을 조건화하게 됨. 이 전환이 Alpamayo의 정체성을 정립.</div>
+
+<div class="numbered-item"><strong>도약 2. R1 → 1.5 — "RL 실반영 + Steerability".</strong> R1 공개 모델(10B)의 아쉬움은 RL post-training이 실제 weights에 없었다는 것. 1.5에서 비로소 풀림. 추가로 navigation guidance, flexible camera, user QA로 <em>steerable interactive agent</em>로 재포지셔닝.</div>
+
+<div class="numbered-item"><strong>도약 3. (예상) 1.5 → 2 / NEXT — "Memory + Multi-agent".</strong> 아직 공개되지 않은 단계. π 시리즈의 MEM 계열 궤적을 보면, 다음 버전은 episodic memory + multi-agent coordination 방향일 것으로 예측. 2026 후반 공개 가능성.</div>
+
+<hr class="section-divider">
+
+<h2 id="sec-11-3-pi-parallel">11.3 π 시리즈와의 평행 궤적</h2>
+
+<p>Section 6.4에서 이미 지적했지만, 두 시리즈의 진화는 시점까지 거의 동기화되어 있다.</p>
+
+<div class="motivation-chain">
+<div class="chain-title">π 시리즈 vs Alpamayo 시리즈 (나란히 읽기)</div>
+<div class="chain-step"><strong>π0 (2024.10)</strong> ↔ <strong>Alpamayo-VA (2025 초)</strong>: VLM + Flow Matching. 기본형.</div>
+<div class="chain-step">→ <strong>π0.5 (2025.04)</strong> ↔ <strong>Alpamayo-R1 (2025.10)</strong>: Hierarchy / Reasoning 추가. Long-horizon 대응.</div>
+<div class="chain-step">→ <strong>π*0.6 (2025.11)</strong> ↔ <strong>Alpamayo 1.5 (2026.03)</strong>: RL post-training 실반영. Steerability 강화.</div>
+<div class="chain-step">→ <strong>π 시리즈 MEM (2026 초반)</strong> ↔ <strong>Alpamayo 차기 (2026 후반?)</strong>: Memory 기반 장기 학습 (예측).</div>
+</div>
+
+<p>이 평행성이 말해주는 것은, VLA 분야가 embodiment에 관계없이 <em>"scale → reasoning → RL → interactivity → memory"</em>의 공통 roadmap을 따른다는 점이다. 매니퓰레이션이든 자율주행이든 같은 길을 5-6개월 차이로 달린다.</p>
+
+<hr class="section-divider">
+
+<h2 id="sec-11-4-predictions">11.4 2026년 하반기 예측</h2>
+
+<p>버전 궤적의 관성을 이어 받으면 다음과 같은 예측이 가능하다.</p>
+
+<ul>
+<li><strong>Memory 통합 (확률 높음)</strong>: 2026 후반의 Alpamayo 2 혹은 유사 네이밍. Episodic memory + long-horizon scenario handling. π 시리즈 MEM이 이미 길을 닦고 있다.</li>
+<li><strong>Multi-agent coordination (중간)</strong>: V2V 시나리오, 주변 ego 간 협조. LangCoop V2V (arXiv:2504.13406) 같은 방향성.</li>
+<li><strong>Edge deployment 버전 (높음)</strong>: 10B를 distill한 1-2B 모델 공개. Teacher-student paradigm의 실증이 필요한 시점.</li>
+<li><strong>World model 통합 (낮음~중간)</strong>: Mitigating Covariate Shift (2024)의 latent world model 아이디어 복귀. Counterfactual reasoning을 위한 기반.</li>
+</ul>
+
+<p>예측 중 hit rate을 높이려면 <em>NVIDIA의 해당 분기 GTC/CES 발표 일정</em>을 추적하는 것이 가장 효율적이다. Alpamayo 1은 CES 2026, 1.5는 GTC 직전에 HF 공개 — 분기별 이벤트 주기에 맞춰 출시된다.</p>
+
+<hr class="section-divider">
+<h1 id="sec-12-selfcheck">12. Self-Check + Open Questions</h1>
+
+<blockquote><em>"스스로 답해보지 않으면, 읽은 뒤 3일이 지나면 전부 증발한다."</em></blockquote>
+
+<hr class="section-divider">
+
+<h2 id="sec-12-1-selfcheck">12.1 Self-Check 5문항</h2>
+
+<p>각 질문은 본문 해당 섹션을 다시 펼치지 않고 답해본 뒤 요약을 펼쳐 비교하는 용도다.</p>
+
+<details class="self-check"><summary>Q1. CoC가 기존 CoT 데이터셋의 3대 병리를 어떻게 각각 차단하는가?</summary>
+<div class="details-body">
+<p><strong>답</strong>: (1) <em>Vague behavior descriptions</em>는 <strong>closed-set driving decision (15종)</strong>으로 차단 — 모호한 "조심해야 한다"가 아니라 "Lead obstacle following"처럼 trajectory와 1:1 매핑되는 label만 허용. (2) <em>Superficial reasoning</em>은 <strong>decision grounding</strong> 원칙과 QA의 "causal correctness / decision minimality" 규칙으로 차단 — decision과 무관한 요소는 trace에서 배제. (3) <em>Causal confusion from future leakage</em>는 <strong>causal locality (0.5초 keyframe buffer)</strong>와 <strong>UI 수준 미래 차단 (Stage I은 2초 history만 노출)</strong>으로 차단. 셋이 각각 구조·프로토콜·UI 수준에서 상보적으로 대응한다.</p>
+</div>
+</details>
+
+<details class="self-check"><summary>Q2. Dual representation (discrete + continuous)이 왜 네 가지 측면 모두에서 필요한가? 셋만 있으면 실패하는 이유는?</summary>
+<div class="details-body">
+<p><strong>답</strong>: 네 이유 — (1) reasoning과 trajectory의 <em>공통 token space</em>, (2) RL <em>gradient flow</em>, (3) vehicle dynamics <em>강한 supervision</em>, (4) <em>추론 속도</em>. 셋만 있으면 실패하는 조합: (1)+(2)+(3)만 있고 (4)가 없으면(=continuous 추론 없으면) 128 token AR로 300ms+ latency 발생 → on-vehicle 불가. (2)+(3)+(4)만 있고 (1)이 없으면 reasoning과 action이 같은 loss로 엮이지 않아 consistency reward가 학습 안 됨. 각 이유가 별도 축에서 essential이라 제거 불가.</p>
+</div>
+</details>
+
+<details class="self-check"><summary>Q3. GRPO의 3중 reward 중 하나만 제거하면 각각 어떤 실패 모드가 나타나는가?</summary>
+<div class="details-body">
+<p><strong>답</strong>: <strong>Reasoning quality reward 제거</strong> — trace가 장면에 없는 factor를 환각하기 시작, "pedestrian crossing"이 없는 장면에 등장. <strong>CoC-action consistency reward 제거</strong> — "Yield라 말하고 accelerate하는" mismatch 재발. +37% 수치가 이 reward에 직접 귀속. <strong>Low-level trajectory quality reward 제거</strong> — RL이 reasoning reward만 올리려다 trajectory가 expert에서 드리프트, off-road/close-encounter 개선 소실. 세 reward가 각각 <em>무엇이 좋아지는가</em> / <em>생각과 행동이 일치하는가</em> / <em>행동 자체가 타당한가</em>를 담당한다.</p>
+</div>
+</details>
+
+<details class="self-check"><summary>Q4. Alpamayo와 π 시리즈의 6차원 차이 중 가장 깊은 철학적 차이 하나를 고르라면?</summary>
+<div class="details-body">
+<p><strong>답</strong>: <strong>Reasoning의 중심성</strong>. π 시리즈에서 reasoning은 optional한 부수 기능이지만, Alpamayo에서는 central axis로 dataset 수준에서 구조화된다. 이 차이가 CoC 라벨링 프로토콜의 존재 이유이고, reasoning-action consistency reward의 정당성이다. 나머지 5차원(action space, 주파수, backbone, 배포, safety) 차이는 도메인 자체의 물리적·상업적 제약에서 따라오는 필연적 결과지만, reasoning 중심성은 <em>두 팀이 같은 일반 문제를 다른 시각으로 해석한 결과</em>다. AD의 long-tail scenario가 인과적 해석을 요구하기 때문.</p>
+</div>
+</details>
+
+<details class="self-check"><summary>Q5. "12% planning accuracy 개선" 숫자를 단순 평균으로 읽으면 왜 위험한가?</summary>
+<div class="details-body">
+<p><strong>답</strong>: 12%는 <em>전체 평균이 아닌 challenging scenario bucket에서의 상한</em>이다 (Tab 7 기준). Nominal scenario에서는 reasoning 효과가 5% 이하로 작다 (Tab 6). 즉 논문의 abstract 수치는 "best case"에 가깝고, 실세계 배포 시 benefit은 rare event 비율에 따라 달라진다. 관련하여, abstract의 "35% reduction in close encounter rate"는 Tab 8의 17% → 11% 감소 (−35%)에 해당하며, 같은 표에서 off-road rate는 3% → 4%로 baseline과 comparable하다. <em>"35% off-road reduction"으로 오기되기 쉬우므로 주의</em>. Abstract과 table을 반드시 교차 확인할 것.</p>
+</div>
+</details>
+
+<hr class="section-divider">
+
+<h2 id="sec-12-2-open">12.2 Open Research Questions 5개</h2>
+
+<p>Alpamayo를 읽고 난 뒤 자연스럽게 떠오르는, 아직 논문이 답하지 않은 5가지 질문.</p>
+
+<div class="numbered-item"><strong>Q1. Teacher → Student distillation의 empirical validation.</strong> "10B Alpamayo를 distill한 1-2B student가 실제로 잘 돌아간다"는 증명이 아직 없다. 어떤 distillation 기법(logit matching / feature matching / reasoning trace distillation)이 reasoning capability와 trajectory quality를 모두 보존하는가? Student scale에서의 scaling law는 teacher와 같은가?</div>
+
+<div class="numbered-item"><strong>Q2. CoC의 도메인 간 전이 가능성.</strong> CoC 프로토콜(closed-set decision + open-set factor + causal locality)을 AD 바깥으로 일반화하면 어떤 도메인에서 유효한가? 매니퓰레이션(grasp cause → action), VLN(landmark reference → turn), social nav(compliance reason → yield) 등 각각의 도메인별 "closed-set decision space"가 성립하는가? 존재한다면 cardinality는 얼마인가?</div>
+
+<div class="numbered-item"><strong>Q3. Reasoning-action consistency의 메트릭 검증.</strong> rule-based binary로 정의된 consistency reward가 실제 <em>drivers의 의도 일치성</em>을 제대로 측정하는가? 특히 long-horizon에서 reasoning이 여러 decision을 언급할 때, rule-based parser가 cope할 수 있는가? LLM-judge 기반 consistency metric과의 상관관계는?</div>
+
+<div class="numbered-item"><strong>Q4. Nav conditioning의 거리 감도 한계.</strong> Alpamayo 1.5의 "turn left in 200m" 같은 natural language nav guidance가 <em>거리에 따라 얼마나 비단조적으로</em> 작동하는가? 가까운 거리(5-10m)와 먼 거리(30-50m)에서 guidance의 영향력이 어떻게 변하며, scene prior가 override하는 조건은 무엇인가? counterfactual nav probing 프로토콜의 체계적 설계가 후속 과제로 남는다.</div>
+
+<div class="numbered-item"><strong>Q5. Memory-augmented Alpamayo 설계.</strong> 차기 Alpamayo 2 (예상)에서 episodic memory가 어떻게 통합될 것인가? KV-cache의 단순 확장 vs 별도 memory bank vs retrieval-augmented generation 중 어느 구조가 reasoning-heavy AD에 적합한가? Long-horizon scenario (30분+ 주행)에서 memory의 어떤 slot이 reasoning에 실제로 기여하는가?</div>
+
+<hr class="section-divider">
+
+<h2 id="sec-12-3-wrap-up">12.3 글을 덮기 전에</h2>
+
+<p>Alpamayo를 한 줄로 마무리한다면 다음과 같다.</p>
+
+<blockquote><strong>Alpamayo는 AD 도메인의 "첫 번째 reference architecture"이며, 그 진짜 기여는 모델 아키텍처가 아닌 <em>데이터셋과 학습 파이프라인의 프로토콜 설계</em>에 있다. CoC라는 causal structure, consistency reward라는 RL 분리 설계, 그리고 teacher-student paradigm이라는 배포 철학의 세 가지가 AD 바깥의 embodied AI 연구에도 이식 가능한 원칙이다.</strong></blockquote>
+
+<p>여기까지 읽은 독자는, Alpamayo를 자기 연구의 baseline으로 쓸 때 어떤 축에서 비교하고 어떤 축에서 차별화해야 할지를 판단할 수 있을 것이다. 그것이 이 글의 목적이었다.</p>
+
+<hr class="section-divider">
+<h1 id="sec-13-references">13. 참고문헌</h1>
+
+<p>본문에서 인용한 논문 15편. 모두 2026-04 시점에 arXiv에 실재하는 번호다.</p>
+
+<ol class="references">
+<li id="ref-1"><span class="ref-num">[1]</span> NVIDIA AV Research Team (2025). <em>Alpamayo-R1: Chain of Causation Reasoning for Autonomous Driving</em>. arXiv:2511.00088. <a href="https://arxiv.org/abs/2511.00088" target="_blank" rel="noopener" style="font-size:12px; color:#888;">[arXiv]</a></li>
+<li id="ref-2"><span class="ref-num">[2]</span> NVIDIA Research (2025). <em>Cosmos-Reason1: Physical AI Reasoning Foundation Model</em>. arXiv:2503.15558. <a href="https://arxiv.org/abs/2503.15558" target="_blank" rel="noopener" style="font-size:12px; color:#888;">[arXiv]</a></li>
+<li id="ref-3"><span class="ref-num">[3]</span> NVIDIA AV Research Team (2025). <em>RoaD: Closed-Loop Supervised Fine-Tuning for End-to-End Autonomous Driving</em>. arXiv:2512.01993. <a href="https://arxiv.org/abs/2512.01993" target="_blank" rel="noopener" style="font-size:12px; color:#888;">[arXiv]</a></li>
+<li id="ref-4"><span class="ref-num">[4]</span> Popov, A. et al. (2024). <em>Mitigating Covariate Shift in Imitation Learning for Autonomous Vehicles Using Latent Space Generative World Models</em>. arXiv:2409.16663. <a href="https://arxiv.org/abs/2409.16663" target="_blank" rel="noopener" style="font-size:12px; color:#888;">[arXiv]</a></li>
+<li id="ref-5"><span class="ref-num">[5]</span> Naumann, M. et al. (2025). <em>Data Scaling Laws for End-to-End Autonomous Driving</em>. arXiv:2504.04338. <a href="https://arxiv.org/abs/2504.04338" target="_blank" rel="noopener" style="font-size:12px; color:#888;">[arXiv]</a></li>
+<li id="ref-6"><span class="ref-num">[6]</span> Black, K. et al. (2024). <em>π₀: A Vision-Language-Action Flow Model for General Robot Control</em>. arXiv:2410.24164. <a href="https://arxiv.org/abs/2410.24164" target="_blank" rel="noopener" style="font-size:12px; color:#888;">[arXiv]</a></li>
+<li id="ref-7"><span class="ref-num">[7]</span> Physical Intelligence et al. (2025). <em>π₀.₅: a Vision-Language-Action Model with Open-World Generalization</em>. arXiv:2504.16054. <a href="https://arxiv.org/abs/2504.16054" target="_blank" rel="noopener" style="font-size:12px; color:#888;">[arXiv]</a></li>
+<li id="ref-8"><span class="ref-num">[8]</span> Driess, D. et al. (2025). <em>π₀.₅-KI: Knowledge Insulation for Vision-Language-Action Models</em>. arXiv:2505.23705. <a href="https://arxiv.org/abs/2505.23705" target="_blank" rel="noopener" style="font-size:12px; color:#888;">[arXiv]</a></li>
+<li id="ref-9"><span class="ref-num">[9]</span> Lipman, Y. et al. (2023). <em>Flow Matching for Generative Modeling</em>. arXiv:2210.02747. <a href="https://arxiv.org/abs/2210.02747" target="_blank" rel="noopener" style="font-size:12px; color:#888;">[arXiv]</a></li>
+<li id="ref-10"><span class="ref-num">[10]</span> Zawalski, M. et al. (2024). <em>Robotic Control via Embodied Chain-of-Thought Reasoning</em>. arXiv:2407.08693. <a href="https://arxiv.org/abs/2407.08693" target="_blank" rel="noopener" style="font-size:12px; color:#888;">[arXiv]</a></li>
+<li id="ref-11"><span class="ref-num">[11]</span> Zhao, Q. et al. (2025). <em>CoT-VLA: Visual Chain-of-Thought Reasoning for Vision-Language-Action Models</em>. arXiv:2503.22020. <a href="https://arxiv.org/abs/2503.22020" target="_blank" rel="noopener" style="font-size:12px; color:#888;">[arXiv]</a></li>
+<li id="ref-12"><span class="ref-num">[12]</span> DeepSeek-AI (2025). <em>DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning</em>. arXiv:2501.12948. <a href="https://arxiv.org/abs/2501.12948" target="_blank" rel="noopener" style="font-size:12px; color:#888;">[arXiv]</a></li>
+<li id="ref-13"><span class="ref-num">[13]</span> Shao, Z. et al. (2024). <em>DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models (introducing GRPO)</em>. arXiv:2402.03300. <a href="https://arxiv.org/abs/2402.03300" target="_blank" rel="noopener" style="font-size:12px; color:#888;">[arXiv]</a></li>
+<li id="ref-14"><span class="ref-num">[14]</span> Hwang, J.-J. et al. (2024). <em>EMMA: End-to-End Multimodal Model for Autonomous Driving</em>. arXiv:2410.23262. <a href="https://arxiv.org/abs/2410.23262" target="_blank" rel="noopener" style="font-size:12px; color:#888;">[arXiv]</a></li>
+<li id="ref-15"><span class="ref-num">[15]</span> Liu, J. et al. (2025). <em>HybridVLA: Collaborative Diffusion and Autoregression in a Unified Vision-Language-Action Model</em>. arXiv:2503.10631. <a href="https://arxiv.org/abs/2503.10631" target="_blank" rel="noopener" style="font-size:12px; color:#888;">[arXiv]</a></li>
+</ol>
+
+<p style="font-size:13px; color:#888; margin-top:24px;">인용 규칙: 본문의 모든 arXiv 번호는 2026-04 시점에 arXiv.org에서 실제로 접근 가능한 번호만 사용했다. 저자·제목은 각 논문의 현재 공식 버전을 따랐다. 10B·1.5 등의 제품 수치는 Alpamayo-R1 논문 본문 + HuggingFace 모델 카드 + 공식 블로그 자료에서 교차 확인한 것만 인용했다.</p>
+
+</div><!-- content-kr -->
+
+<div class="footer">
+  Alpamayo × VLA Unified Survey 2026 &middot; April 2026 &middot; KR 교과서 단일 탭
+</div>
+
+</div><!-- container -->
+
+<script>
+/* ── Sidebar TOC: build + scroll tracking ── */
+(function() {
+  function buildSidebarTOC() {
+    const sidebar = document.getElementById('sidebar-toc');
+    if (!sidebar) return;
+
+    sidebar.querySelectorAll('a').forEach(a => a.remove());
+
+    const activeContent = document.querySelector('.lang-content.active');
+    if (!activeContent) return;
+
+    const headings = activeContent.querySelectorAll('h1[id], h2[id]');
+    headings.forEach(h => {
+      const a = document.createElement('a');
+      a.href = '#' + h.id;
+      let text = h.textContent.replace(/\[\d+\]/g, '').trim();
+      if (text.length > 38) text = text.substring(0, 36) + '…';
+      a.textContent = text;
+      a.className = h.tagName === 'H1' ? 'depth-1' : 'depth-2';
+      a.dataset.target = h.id;
+
+      a.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.getElementById(this.dataset.target);
+        if (target) {
+          target.scrollIntoView();
+          window.scrollBy(0, -70);
+        }
+      });
+
+      sidebar.appendChild(a);
+    });
+  }
+
+  // Scroll spy: highlight current section
+  let ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      const sidebar = document.getElementById('sidebar-toc');
+      if (!sidebar || sidebar.offsetParent === null) { ticking = false; return; }
+
+      const activeContent = document.querySelector('.lang-content.active');
+      if (!activeContent) { ticking = false; return; }
+
+      const headings = activeContent.querySelectorAll('h1[id], h2[id]');
+      const scrollY = window.scrollY + 100;
+
+      let currentId = null;
+      for (let i = headings.length - 1; i >= 0; i--) {
+        if (headings[i].getBoundingClientRect().top + window.scrollY <= scrollY) {
+          currentId = headings[i].id;
+          break;
+        }
+      }
+
+      const links = sidebar.querySelectorAll('a');
+      links.forEach(a => {
+        if (a.dataset.target === currentId) {
+          a.classList.add('active');
+          const sidebarRect = sidebar.getBoundingClientRect();
+          const aRect = a.getBoundingClientRect();
+          if (aRect.top < sidebarRect.top + 40 || aRect.bottom > sidebarRect.bottom - 20) {
+            a.scrollIntoView({ block: 'center', behavior: 'auto' });
+          }
+        } else {
+          a.classList.remove('active');
+        }
+      });
+      ticking = false;
+    });
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  document.addEventListener('DOMContentLoaded', () => {
+    buildSidebarTOC();
+    onScroll();
+  });
+})();
+</script>
+
+</body>
+</html>
