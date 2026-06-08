@@ -105,6 +105,45 @@ h1 { font-size: 30px; color: #1B3A5C; margin: 48px 0 16px; font-weight: 800; }
 h2 { font-size: 23px; color: #1B3A5C; margin: 40px 0 12px; padding-bottom: 8px; border-bottom: 2px solid #eee; }
 h3 { font-size: 19px; color: #2C5F8A; margin: 32px 0 10px; }
 h4 { font-size: 16px; color: #444; margin: 24px 0 8px; }
+.copy-section-link {
+  width: 30px;
+  height: 30px;
+  margin-left: 8px;
+  transform: translateY(-3px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  border: 1px solid #ccd6e0;
+  border-radius: 6px;
+  background: #fff;
+  color: #6c7a89;
+  cursor: pointer;
+  opacity: 0.62;
+  transition: color 0.15s, border-color 0.15s, background 0.15s, opacity 0.15s;
+}
+h1:hover .copy-section-link,
+.copy-section-link:focus-visible {
+  opacity: 1;
+}
+.copy-section-link:hover {
+  color: #1B3A5C;
+  border-color: #2C5F8A;
+  background: #f4f8fc;
+}
+.copy-section-link.copied {
+  color: #13795b;
+  border-color: #8dc7ad;
+  background: #eef8f3;
+  opacity: 1;
+}
+.copy-section-link svg {
+  width: 15px;
+  height: 15px;
+  stroke: currentColor;
+  stroke-width: 2;
+  fill: none;
+}
 
 /* ── Typography ───────────────────────────── */
 p { margin: 0 0 14px; text-align: justify; }
@@ -2377,6 +2416,76 @@ Alpamayo는 <strong>"AD-VLA의 참조 아키텍처(reference architecture)"</str
 <script>
 /* ── Sidebar TOC: build + scroll tracking ── */
 (function() {
+  const copyIcon = `
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="9" y="9" width="11" height="11" rx="2"></rect>
+      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+    </svg>`;
+  const checkIcon = `
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M20 6 9 17l-5-5"></path>
+    </svg>`;
+
+  function sectionUrl(id) {
+    const url = new URL(window.location.href);
+    url.search = '';
+    url.hash = id;
+    return url.toString();
+  }
+
+  async function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      return;
+    }
+
+    const textarea = document.createElement('textarea');
+    textarea.value = text;
+    textarea.setAttribute('readonly', '');
+    textarea.style.position = 'fixed';
+    textarea.style.left = '-9999px';
+    document.body.appendChild(textarea);
+    textarea.select();
+    document.execCommand('copy');
+    textarea.remove();
+  }
+
+  function buildSectionCopyButtons() {
+    const activeContent = document.querySelector('.lang-content.active');
+    if (!activeContent) return;
+
+    activeContent.querySelectorAll('h1[id]').forEach(h => {
+      if (h.querySelector('.copy-section-link')) return;
+
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'copy-section-link';
+      button.title = 'Copy section link';
+      button.setAttribute('aria-label', `Copy link to ${h.textContent.trim()}`);
+      button.innerHTML = copyIcon;
+      button.addEventListener('click', async e => {
+        e.preventDefault();
+        e.stopPropagation();
+
+        const url = sectionUrl(h.id);
+        await copyText(url);
+        button.classList.add('copied');
+        button.innerHTML = checkIcon;
+        button.title = 'Copied';
+        button.setAttribute('aria-label', 'Copied section link');
+
+        window.setTimeout(() => {
+          button.classList.remove('copied');
+          button.innerHTML = copyIcon;
+          button.title = 'Copy section link';
+          button.setAttribute('aria-label', `Copy link to ${h.textContent.trim()}`);
+        }, 1300);
+      });
+
+      h.appendChild(button);
+    });
+  }
+
   function buildSidebarTOC() {
     const sidebar = document.getElementById('sidebar-toc');
     if (!sidebar) return;
@@ -2452,6 +2561,7 @@ Alpamayo는 <strong>"AD-VLA의 참조 아키텍처(reference architecture)"</str
   window.addEventListener('scroll', onScroll, { passive: true });
 
   document.addEventListener('DOMContentLoaded', () => {
+    buildSectionCopyButtons();
     buildSidebarTOC();
     onScroll();
   });
