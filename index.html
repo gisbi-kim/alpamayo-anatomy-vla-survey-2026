@@ -433,7 +433,7 @@ pre code {
   <h1>Alpamayo를 VLA Unified Survey<br>2026 관점에서 해부하기</h1>
   <div class="subtitle">자율주행 VLA의 참조 아키텍처를 통합 분류체계의 5축 좌표계로 읽기<br>SLAM/Perception 박사과정 학생을 위한 심층 해부 포스트</div>
   <div class="meta">
-    Alpamayo-R1 / Alpamayo 1 / Alpamayo 1.5 &middot; April 2026<br>
+    Alpamayo-R1 / Alpamayo 1 / Alpamayo 1.5 / Alpamayo 2 Super preview &middot; April 2026 + June 2026 update<br>
     Chain of Causation · Flow Matching · GRPO Post-training
   </div>
 </div>
@@ -458,6 +458,7 @@ pre code {
   <span class="flow-node">10. 함의</span><span class="flow-arrow">&rarr;</span>
   <span class="flow-node">11. 버전 진화</span><span class="flow-arrow">&rarr;</span>
   <span class="flow-node">12. Self-Check</span><span class="flow-arrow">&rarr;</span>
+  <span class="flow-node">13. 1.5 이후</span><span class="flow-arrow">&rarr;</span>
   <span class="flow-node">Ref</span>
 </div>
 
@@ -535,15 +536,21 @@ pre code {
     <div class="desc">이해 점검 5문항과 아직 풀리지 않은 연구 질문 5개.</div>
     <div class="why"><strong>왜?</strong> 읽고 덮기 전에 자기 언어로 한 번 재구성해보기 위한 장치.</div>
   </a>
-  <a class="toc-card full-width" href="#sec-13-references">
+  <a class="toc-card" href="#sec-13-after-15">
     <span class="sec-num">Sec 13</span>
+    <h3>1.5 그 이후 (preview)</h3>
+    <div class="desc">2026년 5-6월 공개 자료 기준으로 Alpamayo 2 Super, AlpaGym, OmniDreams, faithfulness 비판과 실행 비용 문제를 짚는다.</div>
+    <div class="why"><strong>왜?</strong> 1.5를 최신으로 읽던 본문을 Alpamayo 2 Super 발표 이후의 지도 위에 다시 놓는다.</div>
+  </a>
+  <a class="toc-card full-width" href="#sec-14-references">
+    <span class="sec-num">Sec 14</span>
     <h3>참고문헌</h3>
-    <div class="desc">본문에서 인용한 15편의 arXiv 논문.</div>
+    <div class="desc">본문에서 인용한 논문·공식 발표·모델 카드.</div>
     <div class="why"><strong>왜?</strong> 모든 주장은 원문으로 역추적 가능해야 한다.</div>
   </a>
 </div><!-- toc-diagram -->
 
-<p style="margin-top:24px; font-size:14px; color:#666;"><strong>세부 항목 선정 원칙:</strong> 본문은 (1) Alpamayo-R1 원 논문(arXiv 2511.00088)에서 검증 가능한 사실, (2) VLA 통합 서베이 2024-2026의 분류체계 위에서만 성립하는 관점, (3) π 시리즈 등 매니퓰레이션 VLA와의 비교를 통해서만 드러나는 통찰의 세 기준으로 선정되었다. 모든 arXiv 번호는 본 글 작성 시점(2026-04)에 실제로 존재하는 것만 인용한다.</p>
+<p style="margin-top:24px; font-size:14px; color:#666;"><strong>세부 항목 선정 원칙:</strong> 본문은 (1) Alpamayo-R1 원 논문(arXiv 2511.00088)에서 검증 가능한 사실, (2) VLA 통합 서베이 2024-2026의 분류체계 위에서만 성립하는 관점, (3) π 시리즈 등 매니퓰레이션 VLA와의 비교를 통해서만 드러나는 통찰, (4) 2026년 5-6월 NVIDIA 공식 발표와 공개 모델 카드에서 확인되는 후속 업데이트의 네 기준으로 선정되었다.</p>
 
 </div><!-- toc-section -->
 
@@ -591,7 +598,7 @@ Alpamayo는 "Cosmos-Reason 백본 위에 Flow Matching action expert를 붙이�
 
 <h2 id="sec-1-3-reading-guide">1.3 이 글의 읽기 가이드</h2>
 
-<p>이 글은 13개의 본문 섹션으로 구성된다. 이들의 논리적 순서는 다음과 같다.</p>
+<p>이 글은 14개의 섹션으로 구성된다. 이들의 논리적 순서는 다음과 같다.</p>
 
 <div class="motivation-chain">
 <div class="chain-title">본문 논리 흐름</div>
@@ -600,7 +607,8 @@ Alpamayo는 "Cosmos-Reason 백본 위에 Flow Matching action expert를 붙이�
 <div class="chain-step">→ <strong>Sec 6·7 — 비교·수치.</strong> π 시리즈와의 병치로 일반성을 확인하고, 실제 평가 수치로 주장을 검증한다.</div>
 <div class="chain-step">→ <strong>Sec 8 — 생태계.</strong> 단독 논문이 아닌 NVIDIA Physical AI 풀스택의 한 구성 요소로 재해석한다.</div>
 <div class="chain-step">→ <strong>Sec 9·10 — 관점.</strong> 비판적 평가(노벨티 vs 플랫폼 플레이)와 인접 분야(SLAM/perception)로의 이식 가능성을 따진다.</div>
-<div class="chain-step">→ <strong>Sec 11·12·13 — 마감.</strong> 버전 진화의 궤적, 이해 점검, 참고문헌.</div>
+<div class="chain-step">→ <strong>Sec 11·12 — 마감.</strong> 버전 진화의 궤적과 이해 점검으로 원문 해부를 닫는다.</div>
+<div class="chain-step">→ <strong>Sec 13·14 — 업데이트.</strong> 1.5 이후 공개된 Alpamayo 2 Super preview와 신규 참고문헌으로 2026년 6월 시점의 지도를 덧붙인다.</div>
 </div>
 
 <p>수식은 필요한 곳에서만 사용한다. Section 3의 unicycle dynamics (Eq 5), Section 3의 conditional flow matching loss (Eq 6-8), Section 5의 GRPO objective (Eq 10)와 trajectory quality reward (Eq 11) 정도가 전부다. 박사 2학년 수준의 linear algebra·확률·ODE 감각이 있다면 무리 없이 따라올 수 있게 썼다.</p>
@@ -2238,9 +2246,99 @@ Alpamayo는 <strong>"AD-VLA의 참조 아키텍처(reference architecture)"</str
 <p>여기까지 읽은 독자는, Alpamayo를 자기 연구의 baseline으로 쓸 때 어떤 축에서 비교하고 어떤 축에서 차별화해야 할지를 판단할 수 있을 것이다. 그것이 이 글의 목적이었다.</p>
 
 <hr class="section-divider">
-<h1 id="sec-13-references">13. 참고문헌</h1>
+<h1 id="sec-13-after-15">13. 1.5 그 이후 (preview)</h1>
 
-<p>본문에서 인용한 논문 15편. 모두 2026-04 시점에 arXiv에 실재하는 번호다.</p>
+<blockquote><em>"1.5를 최신 릴리스로 읽던 시점은 이미 지나갔다. 다만 Alpamayo 2 Super는 발표된 모델이지, 아직 손에 잡히는 공개 체크포인트는 아니다."</em></blockquote>
+
+<p>2026년 5월 말 NVIDIA가 <strong>Alpamayo 2 Super</strong>를 발표하면서, 이 글의 11장에서 예측으로 남겨두었던 "1.5 이후"의 일부가 실제 로드맵으로 드러났다. 핵심은 단순한 버전 번호 상승이 아니라, Alpamayo가 <em>10B급 공개 VLA 모델</em>에서 <em>32B급 teacher / driving foundation model</em>로 재포지셔닝되었다는 점이다. 단, 2026년 6월 8일 현재 기준으로 Alpamayo 2 Super의 inference code와 model weights는 "올여름 공개 예정"으로 안내되어 있으므로, 재현 가능한 최신 기준선은 여전히 <a href="https://huggingface.co/nvidia/Alpamayo-1.5-10B" target="_blank" rel="noopener" class="ref-link">Alpamayo-1.5-10B</a>다.[18]</p>
+
+<hr class="section-divider">
+
+<h2 id="sec-13-1-news">13.1 발표된 것과 아직 공개되지 않은 것</h2>
+
+<p>NVIDIA Newsroom의 2026년 5월 31일 발표는 Alpamayo 2 Super를 <strong>32B parameter reasoning VLA</strong>로 정의한다.[16] 공식 Alpamayo 페이지도 이제 Alpamayo를 단일 모델이 아니라 <strong>open VLA models, simulation frameworks, reinforcement learning infrastructure, physical AI datasets</strong>의 포트폴리오로 설명한다.[17] 따라서 1.5 이후의 관전 포인트는 "모델이 조금 좋아졌는가"가 아니라, NVIDIA가 AD-VLA 개발의 표준 파이프라인을 어디까지 장악하려 하는가다.</p>
+
+<div class="table-wrapper">
+<table>
+<thead><tr><th>구분</th><th>Alpamayo 1.5</th><th>Alpamayo 2 Super preview</th><th>해석</th></tr></thead>
+<tbody>
+<tr>
+<td><strong>모델 스케일</strong></td>
+<td>10B급 공개 모델. HF 모델 카드상 11B params / BF16.</td>
+<td>32B reasoning VLA. 기존 10B 세대 대비 약 3배 스케일.</td>
+<td>배포 모델보다 teacher / foundation model 성격이 강해짐.</td>
+</tr>
+<tr>
+<td><strong>입력 지각</strong></td>
+<td>Flexible multi-camera 지원.</td>
+<td>front 중심에서 side/rear까지 포함하는 surround-view 지각으로 확장.</td>
+<td>lane change, merge, intersection처럼 전방만으로 부족한 장면을 겨냥.</td>
+</tr>
+<tr>
+<td><strong>출력</strong></td>
+<td>CoC reasoning + trajectory + scene QA / navigation guidance.</td>
+<td>trajectory와 CoC에 더해 yield, lane change, stop 같은 <strong>Meta-Action</strong> 출력.</td>
+<td>저수준 waypoint와 고수준 driving intent 사이의 중간 언어가 생김.</td>
+</tr>
+<tr>
+<td><strong>데이터 라벨링</strong></td>
+<td>CoC trace 확장과 RL post-training 공개.</td>
+<td>reasoning auto-labeling + 2D grounding을 전면화.</td>
+<td>CoC를 사람이 검수하는 데이터셋에서 foundation model이 생산하는 라벨 경제로 이동.</td>
+</tr>
+<tr>
+<td><strong>학습 환경</strong></td>
+<td>R1/1.5 논문·모델 중심.</td>
+<td>AlpaGym closed-loop RL, OmniDreams scenario generation, NuRec 기반 reconstruction까지 묶음.</td>
+<td>open-loop imitation보다 closed-loop consequence learning으로 중심 이동.</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<hr class="section-divider">
+
+<h2 id="sec-13-2-why-it-matters">13.2 왜 "2 Super"가 1.5의 자연스러운 다음 단계인가</h2>
+
+<p>Hugging Face의 Alpamayo 2 해설은 2 Super가 Cosmos 3 Super Reasoner 32B VLM backbone 위에 놓이고, RL post-training, surround-view camera input, reasoning autolabeling, 2D grounding, meta-action output을 도입한다고 정리한다.[19] 이 조합은 11장에서 말한 "scale → reasoning → RL → interactivity"의 다음 단계가 <em>memory</em>라기보다 먼저 <strong>teacher-scale labeling and planning</strong>이었다는 것을 보여준다.</p>
+
+<div class="numbered-item"><strong>첫째, 2 Super는 배포용 student라기보다 teacher model이다.</strong> NVIDIA 발표는 32B 모델이 DRIVE AGX Thor 같은 in-vehicle compute로 직접 들어간다고 단정하지 않고, compact model로 distill될 수 있는 teacher 역할을 강조한다.[16] 따라서 후속 글에서는 "32B를 차에 싣는다"가 아니라 "32B가 AV stack의 라벨·reasoning·policy 품질을 끌어올리는 상위 모델이 된다"로 읽어야 한다.</div>
+
+<div class="numbered-item"><strong>둘째, CoC가 라벨링 프로토콜에서 라벨 생산 엔진으로 바뀐다.</strong> R1/1.5에서 CoC의 핵심은 사람이 검수 가능한 causal trace를 설계하는 것이었다. 2 Super preview에서는 reasoning auto-labeling과 2D grounding이 강조되면서, CoC가 데이터셋 품질 관리 장치이자 annotation cost를 줄이는 생산 수단으로 확장된다.</div>
+
+<div class="numbered-item"><strong>셋째, action 표현이 더 계층화된다.</strong> 기존 Alpamayo의 핵심은 자연어 CoC와 연속 trajectory의 결합이었다. Meta-Action은 그 사이에 "yield / lane change / stop" 같은 고수준 운전 의사결정 토큰을 추가한다. 이는 downstream planner와 safety monitor가 해석하기 쉬운 interface를 만든다.</div>
+
+<hr class="section-divider">
+
+<h2 id="sec-13-3-cold-water">13.3 냉정한 검증 축: faithful한가, 돌릴 수 있는가</h2>
+
+<p>Alpamayo 2 Super의 발표는 강하지만, 후속작은 홍보 문구만 따라가면 안 된다. 2026년 5월에 나온 두 자료가 바로 검증 축을 제공한다.</p>
+
+<div class="numbered-item"><strong>Reasoning faithfulness 문제.</strong> <em>Is VLA Reasoning Faithful?</em>는 Alpamayo-R1-10B의 300개 inference를 분석해, 자연어 rationale과 trajectory가 실제 장면·행동과 충분히 일치하지 않을 수 있다고 주장한다. 논문은 reasoning fidelity 42.5%, mean reasoning-action consistency 48.3%, mild visual perturbation에 대한 trajectory fragility 97.7% 같은 수치를 보고한다.[20] 이 결과가 그대로 2 Super에 적용된다고 말할 수는 없지만, "모델이 더 커졌으니 설명도 더 믿을 만하다"는 추론은 아직 검증되지 않았다.</div>
+
+<div class="numbered-item"><strong>실행 비용 문제.</strong> <em>OOM-Free Alpamayo</em>는 Alpamayo-R1-10B만 해도 약 21.52GB 규모라 VRAM 제약이 실제 병목임을 전제로, CPU-GPU memory swapping으로 16GB GPU에서 BF16 inference를 가능하게 만드는 시스템 최적화를 제안한다.[21] 10B도 이렇게 어렵다면, 32B 2 Super는 더욱 명확하게 teacher / cloud / lab-side 모델로 읽어야 한다.</div>
+
+<hr class="section-divider">
+
+<h2 id="sec-13-4-sequel-frame">13.4 후속작의 제목은 이렇게 잡는 게 좋다</h2>
+
+<p>후속 글은 "Alpamayo 2 Super가 나왔다"보다 다음 질문을 중심축으로 삼는 편이 더 탄탄하다.</p>
+
+<div class="motivation-chain">
+<div class="chain-title">후속작 논리 흐름 제안</div>
+<div class="chain-step"><strong>1. 발표 요약.</strong> 1.5 이후 실제 업데이트: 32B, surround-view, Meta-Action, auto-labeling, AlpaGym/OmniDreams.</div>
+<div class="chain-step">→ <strong>2. 구조 해석.</strong> 2 Super는 배포 모델이 아니라 teacher foundation model이다.</div>
+<div class="chain-step">→ <strong>3. 데이터 경제.</strong> CoC는 이제 사람이 쓰는 explanation이 아니라 foundation model이 찍어내는 training signal이 된다.</div>
+<div class="chain-step">→ <strong>4. 안전성 질문.</strong> Chain-of-Causation은 정말 faithful한가? 1.5/2 Super에서 어떤 검증 프로토콜이 필요한가?</div>
+<div class="chain-step">→ <strong>5. 시스템 질문.</strong> 10B도 VRAM 병목이 있는데 32B teacher를 어떻게 student로 내릴 것인가?</div>
+</div>
+
+<blockquote><strong>요약하면, Alpamayo 2 Super는 1.5의 "다음 공개 체크포인트"라기보다, 1.5까지의 모델 해부를 <em>teacher model, data engine, closed-loop training pipeline</em>의 문제로 확장시키는 preview다. 후속작의 핵심 질문은 "얼마나 커졌나"가 아니라 "더 큰 CoC 모델이 실제로 더 faithful하고, 더 안전하며, 더 배포 가능한가"여야 한다.</strong></blockquote>
+
+<hr class="section-divider">
+<h1 id="sec-14-references">14. 참고문헌</h1>
+
+<p>본문에서 인용한 논문·공식 발표·모델 카드. 1-15번은 원문 작성 시점의 기본 참고문헌이고, 16번 이후는 2026년 5-6월 Alpamayo 1.5 이후 업데이트를 반영한 참고문헌이다.</p>
 
 <ol class="references">
 <li id="ref-1"><span class="ref-num">[1]</span> NVIDIA AV Research Team (2025). <em>Alpamayo-R1: Chain of Causation Reasoning for Autonomous Driving</em>. arXiv:2511.00088. <a href="https://arxiv.org/abs/2511.00088" target="_blank" rel="noopener" style="font-size:12px; color:#888;">[arXiv]</a></li>
@@ -2258,14 +2356,20 @@ Alpamayo는 <strong>"AD-VLA의 참조 아키텍처(reference architecture)"</str
 <li id="ref-13"><span class="ref-num">[13]</span> Shao, Z. et al. (2024). <em>DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models (introducing GRPO)</em>. arXiv:2402.03300. <a href="https://arxiv.org/abs/2402.03300" target="_blank" rel="noopener" style="font-size:12px; color:#888;">[arXiv]</a></li>
 <li id="ref-14"><span class="ref-num">[14]</span> Hwang, J.-J. et al. (2024). <em>EMMA: End-to-End Multimodal Model for Autonomous Driving</em>. arXiv:2410.23262. <a href="https://arxiv.org/abs/2410.23262" target="_blank" rel="noopener" style="font-size:12px; color:#888;">[arXiv]</a></li>
 <li id="ref-15"><span class="ref-num">[15]</span> Liu, J. et al. (2025). <em>HybridVLA: Collaborative Diffusion and Autoregression in a Unified Vision-Language-Action Model</em>. arXiv:2503.10631. <a href="https://arxiv.org/abs/2503.10631" target="_blank" rel="noopener" style="font-size:12px; color:#888;">[arXiv]</a></li>
+<li id="ref-16"><span class="ref-num">[16]</span> NVIDIA (2026). <em>NVIDIA Launches Alpamayo 2 Super Open Reasoning Model for Robotaxis</em>. Newsroom, May 31, 2026. <a href="https://nvidianews.nvidia.com/news/nvidia-alpamayo-2-super-robotaxis" target="_blank" rel="noopener" style="font-size:12px; color:#888;">[Newsroom]</a></li>
+<li id="ref-17"><span class="ref-num">[17]</span> NVIDIA (2026). <em>NVIDIA Alpamayo: Open VLA Models, Frameworks, and Datasets for Reasoning-Based Autonomous Vehicles</em>. Official product page. <a href="https://www.nvidia.com/en-us/solutions/autonomous-vehicles/alpamayo/" target="_blank" rel="noopener" style="font-size:12px; color:#888;">[NVIDIA]</a></li>
+<li id="ref-18"><span class="ref-num">[18]</span> NVIDIA (2026). <em>nvidia/Alpamayo-1.5-10B</em>. Hugging Face model card. <a href="https://huggingface.co/nvidia/Alpamayo-1.5-10B" target="_blank" rel="noopener" style="font-size:12px; color:#888;">[HF]</a></li>
+<li id="ref-19"><span class="ref-num">[19]</span> Pavone, M. et al. (2026). <em>Taking Alpamayo to New Heights with Driving Foundation Models and Closed-Loop Training</em>. Hugging Face Blog. <a href="https://huggingface.co/blog/drmapavone/nvidia-alpamayo-2" target="_blank" rel="noopener" style="font-size:12px; color:#888;">[HF Blog]</a></li>
+<li id="ref-20"><span class="ref-num">[20]</span> Mayumu, N. et al. (2026). <em>Is VLA Reasoning Faithful? Probing Safety of Chain-of-Causation in Autonomous Driving Models</em>. arXiv:2605.17268. <a href="https://arxiv.org/abs/2605.17268" target="_blank" rel="noopener" style="font-size:12px; color:#888;">[arXiv]</a></li>
+<li id="ref-21"><span class="ref-num">[21]</span> Roh, S. et al. (2026). <em>OOM-Free Alpamayo via CPU-GPU Memory Swapping for Vision-Language-Action Models</em>. arXiv:2605.11678. <a href="https://arxiv.org/abs/2605.11678" target="_blank" rel="noopener" style="font-size:12px; color:#888;">[arXiv]</a></li>
 </ol>
 
-<p style="font-size:13px; color:#888; margin-top:24px;">인용 규칙: 본문의 모든 arXiv 번호는 2026-04 시점에 arXiv.org에서 실제로 접근 가능한 번호만 사용했다. 저자·제목은 각 논문의 현재 공식 버전을 따랐다. 10B·1.5 등의 제품 수치는 Alpamayo-R1 논문 본문 + HuggingFace 모델 카드 + 공식 블로그 자료에서 교차 확인한 것만 인용했다.</p>
+<p style="font-size:13px; color:#888; margin-top:24px;">인용 규칙: 원문 1-15번의 arXiv 번호는 2026-04 시점에 접근 가능한 번호를 기준으로 했고, 16-21번은 2026-06-08 현재 공개 페이지에서 확인한 공식 발표·모델 카드·비판/시스템 논문이다. Alpamayo 2 Super는 발표 자료 기준 preview이며, weights와 inference code의 실제 공개 여부는 별도로 확인해야 한다.</p>
 
 </div><!-- content-kr -->
 
 <div class="footer">
-  Alpamayo × VLA Unified Survey 2026 &middot; April 2026 &middot; KR 교과서 단일 탭
+  Alpamayo × VLA Unified Survey 2026 &middot; April 2026 + June 2026 update &middot; KR 교과서 단일 탭
 </div>
 
 </div><!-- container -->
